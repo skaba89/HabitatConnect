@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { MapPinned } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
+import { MapIcon, MapPinned } from "lucide-react";
 
 import { AppShell } from "@/components/layout/app-shell";
 import {
@@ -31,15 +32,20 @@ import { formatArea, listParcels, listPrograms } from "@/lib/api";
 
 const NAV = [
   { href: "/foncier", label: "Parcelles" },
+  { href: "/foncier/carte", label: "Carte SIG" },
   { href: "/foncier/registre", label: "Registre foncier" },
   { href: "/foncier/rattachement", label: "Rattachement programme" },
 ];
 
-export default function LandHomePage() {
+function LandHomeContent() {
+  const searchParams = useSearchParams();
+  const initialRef = searchParams.get("ref") || "";
+
   const parcels = useSoftList(listParcels);
   const programs = useSoftList(listPrograms);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialRef);
   const [statusFilter, setStatusFilter] = useState("all");
+  const [communeFilter, setCommuneFilter] = useState("all");
 
   const programMap = useMemo(() => {
     const map = new Map<string, { code: string; name: string }>();
@@ -48,6 +54,14 @@ export default function LandHomePage() {
     }
     return map;
   }, [programs.items]);
+
+  const communes = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of parcels.items) {
+      if (p.commune) set.add(p.commune);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, "fr"));
+  }, [parcels.items]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -61,9 +75,11 @@ export default function LandHomePage() {
         (prog?.name || "").toLowerCase().includes(q) ||
         (prog?.code || "").toLowerCase().includes(q);
       const matchesStatus = statusFilter === "all" || p.status === statusFilter;
-      return matchesQuery && matchesStatus;
+      const matchesCommune =
+        communeFilter === "all" || p.commune === communeFilter;
+      return matchesQuery && matchesStatus && matchesCommune;
     });
-  }, [parcels.items, query, statusFilter, programMap]);
+  }, [parcels.items, query, statusFilter, communeFilter, programMap]);
 
   const loading = parcels.loading;
   const error = parcels.error;
@@ -75,11 +91,17 @@ export default function LandHomePage() {
         <PageHeader
           eyebrow="Foncier · DSIG"
           title="Parcelles et statut foncier"
-          description="Inventaire cadastral et rattachement programmes — /api/v1/immobilier/parcels."
+          description="Inventaire cadastral et rattachement programmes — /api/v1/immobilier/parcels. La carte SIG offre la lecture territoriale."
           actions={
-            <Button variant="outline" render={<Link href="/foncier/registre" />}>
-              Registre foncier
-            </Button>
+            <>
+              <Button variant="default" render={<Link href="/foncier/carte" />}>
+                <MapIcon className="h-4 w-4" />
+                Carte SIG
+              </Button>
+              <Button variant="outline" render={<Link href="/foncier/registre" />}>
+                Registre foncier
+              </Button>
+            </>
           }
         />
       </SectionReveal>
@@ -92,19 +114,34 @@ export default function LandHomePage() {
             onQueryChange={setQuery}
             placeholder="Réf. cadastrale, commune, programme…"
             filters={
-              <select
-                className="h-9 rounded-lg border border-input bg-background px-3 text-sm"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                aria-label="Filtrer par statut foncier"
-              >
-                <option value="all">Tous les statuts</option>
-                <option value="identified">Identifiée</option>
-                <option value="secured">Sécurisée</option>
-                <option value="titled">Titré</option>
-                <option value="disputed">Litigieuse</option>
-                <option value="released">Libérée</option>
-              </select>
+              <>
+                <select
+                  className="h-9 rounded-lg border border-input bg-background px-3 text-sm"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  aria-label="Filtrer par statut foncier"
+                >
+                  <option value="all">Tous les statuts</option>
+                  <option value="identified">Identifiée</option>
+                  <option value="secured">Sécurisée</option>
+                  <option value="titled">Titré</option>
+                  <option value="disputed">Litigieuse</option>
+                  <option value="released">Libérée</option>
+                </select>
+                <select
+                  className="h-9 rounded-lg border border-input bg-background px-3 text-sm"
+                  value={communeFilter}
+                  onChange={(e) => setCommuneFilter(e.target.value)}
+                  aria-label="Filtrer par commune"
+                >
+                  <option value="all">Toutes les communes</option>
+                  {communes.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </>
             }
           />
           {loading && <LoadingState />}
@@ -133,6 +170,7 @@ export default function LandHomePage() {
                     <TableHead>Programme</TableHead>
                     <TableHead>Titre</TableHead>
                     <TableHead>Statut</TableHead>
+                    <TableHead className="w-[1%] text-right">Carte</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -162,6 +200,19 @@ export default function LandHomePage() {
                         <TableCell>
                           <StatusPill status={p.status} />
                         </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            render={
+                              <Link
+                                href={`/foncier/carte?parcel=${encodeURIComponent(p.id)}`}
+                              />
+                            }
+                          >
+                            Localiser
+                          </Button>
+                        </TableCell>
                       </TableRow>
                     );
                   })}
@@ -172,5 +223,19 @@ export default function LandHomePage() {
         </SectionPanel>
       </SectionReveal>
     </AppShell>
+  );
+}
+
+export default function LandHomePage() {
+  return (
+    <Suspense
+      fallback={
+        <AppShell title="Espace foncier">
+          <LoadingState />
+        </AppShell>
+      }
+    >
+      <LandHomeContent />
+    </Suspense>
   );
 }
