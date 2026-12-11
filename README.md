@@ -39,6 +39,20 @@ Comptes démo (mot de passe `HabitaLink!2026`) :
 - `direction@demo.habitalink.local`
 - `admin@demo.habitalink.local`
 
+## Qualité (E2E + perf)
+
+```bash
+cd apps/web
+npm ci && npm run test:e2e:install
+npm run build
+npm run test:e2e          # web-smoke + axe (port 3471) — job CI `e2e`
+npm run test:perf         # budgets TTFB/FCP (port 3473) — job CI `perf`
+# API seedée sur :8765 :
+PLAYWRIGHT_API_READY=1 npm run test:e2e:api
+```
+
+Preuves : `docs/QUALITY_EVIDENCE.md`.
+
 ## Documentation
 
 Voir `docs/` — vision, contexte AGUIFIL, benchmark, architecture, score de maturité, risques.
@@ -47,3 +61,10 @@ Voir `docs/` — vision, contexte AGUIFIL, benchmark, architecture, score de mat
 
 - GitHub canonique : https://github.com/skaba89/HabitatConnect
 - Origin (agent) : `sekouna-kaba/habitat-connecter`
+
+
+## Politique DSIG
+
+- Produit : **SaaS institutionnel**, pas un MVP (`docs/policies/SAAS_PRODUCT_STANDARD.md`)
+- **Aucun déploiement production** avant maturité ≥ 90/100 (`docs/policies/NO_PRODUCTION_GATE.md`)
+- Compte banque démo : `banque@demo.habitalink.local` / `HabitaLink!2026`

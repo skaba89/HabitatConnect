@@ -1,6 +1,6 @@
 # Exigences fonctionnelles M01–M40
 
-Statuts initiaux après campagne fondations : la plupart sont NON DÉMARRÉ ; socle partiel sur M01, M03, M04, M08 (minimal), M10, M37 (minimal), M38, M39 (partiel).
+Statuts après campagnes 1–4 (tranche API immobilier).
 
 | ID | Module | Statut | Preuves |
 |----|--------|--------|---------|
@@ -14,11 +14,16 @@ Statuts initiaux après campagne fondations : la plupart sont NON DÉMARRÉ ; so
 | M08 | Instruction | PARTIELLEMENT OPÉRATIONNEL | inbox instructeur |
 | M09 | Éligibilité | QUALIFIÉ PAR TESTS | moteur versionné + décision humaine |
 | M10 | Simulation financière | QUALIFIÉ PAR TESTS | Decimal + pytest |
-| M11–M16 | Financement avancé | NON DÉMARRÉ | — |
-| M17–M28 | Immobilier/foncier | NON DÉMARRÉ | — |
+| M11–M16 | Financement avancé | PARTIELLEMENT OPÉRATIONNEL | prêts, échéanciers, banques, garanties, subventions (V21–V30) |
+| M17 | Programmes immobiliers | QUALIFIÉ PAR TESTS | CRUD org-scopé `/immobilier/programs` |
+| M18 | Parcelles / foncier | QUALIFIÉ PAR TESTS | cadastral_ref, area_m2, statuts |
+| M19 | Logements / unités | QUALIFIÉ PAR TESTS | typologie, surface, prix GNF Decimal |
+| M20 | Attribution | QUALIFIÉ PAR TESTS | propose → approve/reject HITL + audit |
+| M21 | Registre foncier | PARTIELLEMENT OPÉRATIONNEL | records API ; pas d’UI carte |
+| M22–M28 | Immobilier avancé (SIG, chantier, réception…) | NON DÉMARRÉ | UI carte / BIM / réception absents |
 | M29–M35 | Finance/compta | NON DÉMARRÉ | — |
 | M36 | IA | NON DÉMARRÉ | — |
 | M37 | BI | EN DÉVELOPPEMENT | cockpit compteurs |
-| M38 | Administration | PARTIELLEMENT OPÉRATIONNEL | orgs/users/roles seed |
-| M39 | Sécurité | PARTIELLEMENT OPÉRATIONNEL | JWT, RBAC espaces, audit, Sec-Fetch |
+| M38 | Administration | PARTIELLEMENT OPÉRATIONNEL | orgs/users/roles seed (+ promoteur/foncier) |
+| M39 | Sécurité | PARTIELLEMENT OPÉRATIONNEL | JWT, RBAC espaces, audit, Sec-Fetch, RLS |
 | M40 | Interopérabilité | NON DÉMARRÉ | adaptateurs futurs |

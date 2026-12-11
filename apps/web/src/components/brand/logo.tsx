@@ -3,25 +3,52 @@ import { cn } from "@/lib/utils";
 export function HabitaLinkLogo({
   className,
   compact = false,
+  inverted = false,
 }: {
   className?: string;
   compact?: boolean;
+  inverted?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
-      <div
-        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#102B29_0%,#24775A_70%,#D8BB79_140%)] text-sm font-semibold tracking-tight text-white shadow-sm"
+    <div className={cn("flex min-w-0 items-center gap-2.5 sm:gap-3", className)}>
+      <svg
+        viewBox="0 0 40 40"
+        className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+        fill="none"
         aria-hidden
       >
-        H360
-      </div>
+        <path
+          d="M6 29V12.5L20 5l14 7.5V29"
+          stroke={inverted ? "#C5E8DC" : "#176B53"}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M14 29V18.5h12V29"
+          stroke={inverted ? "#ffffff" : "#092820"}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M17.5 12.2 L22.5 9.2 V14.2 L17.5 17.2 Z" fill="#C6A15B" />
+      </svg>
       {!compact && (
-        <div className="leading-tight">
-          <div className="font-heading text-lg font-semibold tracking-tight text-brand-deep dark:text-foreground">
-            HabitaLink <span className="text-brand">360</span>
+        <div className="min-w-0 leading-none">
+          <div
+            className={cn(
+              "font-heading text-[1.15rem] font-bold tracking-[-0.03em] sm:text-[1.3rem]",
+              inverted ? "text-white" : "text-brand-deep",
+            )}
+          >
+            HabitaLink{" "}
+            <span className={inverted ? "text-mint" : "text-brand"}>360</span>
           </div>
-          <div className="text-xs text-muted-foreground">
-            Le logement accessible. Le financement maîtrisé.
+          <div
+            className={cn(
+              "mt-1.5 hidden text-[0.62rem] font-bold uppercase tracking-[0.14em] sm:block",
+              inverted ? "text-white/55" : "text-muted-foreground",
+            )}
+          >
+            DSIG Consulting
           </div>
         </div>
       )}

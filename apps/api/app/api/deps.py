@@ -3,6 +3,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.security import safe_decode_token
+from app.db.rls import set_current_org
 from app.db.session import get_db
 from app.models.org import User, UserRole
 
@@ -40,6 +41,8 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Utilisateur introuvable"
         )
+    # Tenant context for RLS (effective when DB role has NOBYPASSRLS)
+    set_current_org(db, str(user.organization_id))
     return user
 
 

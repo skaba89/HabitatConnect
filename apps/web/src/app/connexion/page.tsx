@@ -14,12 +14,20 @@ import { saveSession, spaceHome } from "@/lib/auth-store";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [identifier, setIdentifier] = useState("citoyen@demo.habitalink.local");
-  const [password, setPassword] = useState("HabitaLink!2026");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fieldError, setFieldError] = useState<string | null>(null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setFieldError(null);
+
+    if (!identifier.trim() || !password) {
+      setFieldError("Renseignez l'identifiant et le mot de passe.");
+      return;
+    }
+
     setLoading(true);
     try {
       const session = await apiFetch<TokenResponse>("/api/v1/auth/login", {
@@ -34,54 +42,123 @@ export default function LoginPage() {
       toast.success("Connexion réussie");
       router.push(spaceHome(session.space));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Échec de connexion");
+      const message =
+        err instanceof Error ? err.message : "Échec de connexion";
+      setFieldError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
-      <Link href="/" className="mb-8">
-        <HabitaLinkLogo />
-      </Link>
-      <h1 className="font-heading text-3xl font-semibold tracking-tight">Connexion</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Comptes de démonstration synthétiques. Mot de passe : HabitaLink!2026
-      </p>
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="identifier">E-mail ou téléphone</Label>
-          <Input
-            id="identifier"
-            value={identifier}
-            onChange={(e) => setIdentifier(e.target.value)}
-            required
-          />
+    <div className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
+      <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+        <div className="relative z-10">
+          <HabitaLinkLogo inverted />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">Mot de passe</Label>
-          <Input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+        <div className="relative z-10 max-w-lg">
+          <p className="hl-eyebrow text-mint">Accès sécurisé</p>
+          <h2 className="font-heading mt-6 text-[clamp(2.2rem,4vw,3.5rem)] font-extrabold tracking-[-0.04em]">
+            Pilotez le cycle
+            <span className="mt-1 block text-mint">du financement.</span>
+          </h2>
+          <div className="hl-gold-rule mt-8" />
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
+            Espaces citoyen, instruction, finance, banque et direction —
+            démonstration institutionnelle conçue par DSIG Consulting.
+          </p>
         </div>
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? "Connexion…" : "Se connecter"}
-        </Button>
-      </form>
-      <p className="mt-6 text-sm text-muted-foreground">
-        Pas de compte ?{" "}
-        <Link href="/inscription" className="text-brand underline-offset-4 hover:underline">
-          S&apos;inscrire
-        </Link>
-      </p>
-      <div className="mt-8 rounded-xl border border-border bg-white/70 p-4 text-xs text-muted-foreground">
-        Exemples : citoyen@demo.habitalink.local · instructeur@demo.habitalink.local ·
-        direction@demo.habitalink.local
+        <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/40">
+          Recette privée · sans affiliation revendiquée
+        </p>
+      </aside>
+
+      <div className="flex flex-col justify-center bg-[#f5f7f4] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
+        <div className="mx-auto w-full max-w-md animate-fade-up">
+          <Link href="/" className="mb-10 inline-block lg:hidden">
+            <HabitaLinkLogo />
+          </Link>
+          <p className="hl-eyebrow text-brand">Session</p>
+          <h1 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-brand-deep md:text-5xl">
+            Connexion
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Identifiez-vous pour accéder à votre espace métier HabitaLink 360.
+          </p>
+
+          <form onSubmit={onSubmit} className="mt-10 space-y-5" noValidate>
+            <div className="space-y-2">
+              <Label htmlFor="identifier" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                E-mail ou téléphone
+              </Label>
+              <Input
+                id="identifier"
+                value={identifier}
+                onChange={(e) => {
+                  setIdentifier(e.target.value);
+                  setFieldError(null);
+                }}
+                autoComplete="username"
+                aria-invalid={!!fieldError}
+                className="h-11 rounded-xl"
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                Mot de passe
+              </Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setFieldError(null);
+                }}
+                autoComplete="current-password"
+                aria-invalid={!!fieldError}
+                className="h-11 rounded-xl"
+                required
+              />
+            </div>
+            {fieldError ? (
+              <p
+                className="rounded-xl border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                role="alert"
+              >
+                {fieldError}
+              </p>
+            ) : null}
+            <Button
+              type="submit"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#0f3a30]"
+              disabled={loading}
+            >
+              {loading ? "Connexion…" : "Se connecter"}
+            </Button>
+          </form>
+
+          <p className="mt-8 text-sm text-muted-foreground">
+            Pas de compte ?{" "}
+            <Link href="/inscription" className="font-bold text-brand underline-offset-4 hover:underline">
+              S&apos;inscrire
+            </Link>
+          </p>
+          <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
+            <p className="font-bold uppercase tracking-[0.12em] text-foreground/70">
+              Accès démonstration
+            </p>
+            <p className="mt-2">
+              Comptes de recette sur{" "}
+              <code className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px]">
+                *@demo.habitalink.local
+              </code>
+              . Identifiants communiqués hors interface.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

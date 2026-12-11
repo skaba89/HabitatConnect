@@ -1,9 +1,18 @@
 "use client";
 
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/layout/app-shell";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PageHeader,
+  SectionPanel,
+  SectionReveal,
+  StatusPill,
+} from "@/components/spaces";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,16 +36,30 @@ export default function CitizenClaimsPage() {
   const [body, setBody] = useState("");
   const [claimType, setClaimType] = useState("information");
   const [loading, setLoading] = useState(false);
+  const [listLoading, setListLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  async function refresh(accessToken: string) {
-    const data = await apiFetch<Claim[]>("/api/v1/claims/mine", { token: accessToken });
-    startTransition(() => setClaims(data));
-  }
+  const refresh = useCallback(async (accessToken: string) => {
+    setListLoading(true);
+    setError(null);
+    try {
+      const data = await apiFetch<Claim[]>("/api/v1/claims/mine", { token: accessToken });
+      startTransition(() => {
+        setClaims(data);
+        setListLoading(false);
+      });
+    } catch (e) {
+      startTransition(() => {
+        setError(e instanceof Error ? e.message : "Erreur");
+        setListLoading(false);
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (!token) return;
-    void refresh(token).catch((e) => toast.error(e.message));
-  }, [token]);
+    void refresh(token);
+  }, [token, refresh]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -65,41 +88,72 @@ export default function CitizenClaimsPage() {
 
   return (
     <AppShell title="Réclamations et recours">
-      <div className="grid gap-8 lg:grid-cols-2">
-        <form
-          onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-border bg-white/80 p-6"
-        >
-          <div className="space-y-2">
-            <Label>Type</Label>
-            <Input value={claimType} onChange={(e) => setClaimType(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Objet</Label>
-            <Input value={subject} onChange={(e) => setSubject(e.target.value)} required />
-          </div>
-          <div className="space-y-2">
-            <Label>Message</Label>
-            <Textarea value={body} onChange={(e) => setBody(e.target.value)} required />
-          </div>
-          <Button type="submit" disabled={loading}>
-            {loading ? "Envoi…" : "Déposer"}
-          </Button>
-        </form>
-        <div className="space-y-3 rounded-2xl border border-border bg-white/80 p-6">
-          {claims.map((c) => (
-            <div key={c.id} className="rounded-xl border border-border/80 p-4">
-              <div className="font-medium">{c.subject}</div>
-              <div className="text-xs text-muted-foreground">
-                {c.claim_type} · {c.status}
+      <SectionReveal>
+        <PageHeader
+          eyebrow="Citoyen"
+          title="Réclamations et recours"
+          description="Déposez une demande d'information ou un recours. Le suivi reste sous contrôle humain."
+        />
+      </SectionReveal>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <SectionReveal delayMs={40}>
+          <SectionPanel>
+            <form onSubmit={onSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label>Type</Label>
+                <Input value={claimType} onChange={(e) => setClaimType(e.target.value)} />
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
-            </div>
-          ))}
-          {claims.length === 0 && (
-            <p className="text-sm text-muted-foreground">Aucune réclamation.</p>
-          )}
-        </div>
+              <div className="space-y-2">
+                <Label>Objet</Label>
+                <Input
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Message</Label>
+                <Textarea value={body} onChange={(e) => setBody(e.target.value)} required />
+              </div>
+              <Button type="submit" disabled={loading}>
+                {loading ? "Envoi…" : "Déposer"}
+              </Button>
+            </form>
+          </SectionPanel>
+        </SectionReveal>
+
+        <SectionReveal delayMs={90}>
+          <SectionPanel>
+            {listLoading && <LoadingState />}
+            {!listLoading && error && (
+              <ErrorState
+                description={error}
+                onRetry={() => token && void refresh(token)}
+              />
+            )}
+            {!listLoading && !error && claims.length === 0 && (
+              <EmptyState
+                title="Aucune réclamation"
+                description="Vos échanges avec l'instruction apparaîtront ici."
+              />
+            )}
+            {!listLoading && !error && claims.length > 0 && (
+              <ul className="space-y-3">
+                {claims.map((c) => (
+                  <li key={c.id} className="rounded-xl border border-border/80 p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="font-medium">{c.subject}</div>
+                      <StatusPill status={c.status} />
+                    </div>
+                    <div className="mt-1 text-xs text-muted-foreground">{c.claim_type}</div>
+                    <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SectionPanel>
+        </SectionReveal>
       </div>
     </AppShell>
   );
