@@ -17,6 +17,15 @@ from app.models.immobilier import (
     LandRegistryRecord,
     UnitAttribution,
 )
+from app.models.commission import (
+    CommissionAgendaItem,
+    CommissionDecision,
+    CommissionParticipant,
+    Disbursement,
+    FinancingCommission,
+    FinancingOffer,
+    PartnerExchange,
+)
 from app.models.lending import (
     BankCaseTransfer,
     BankPartner,
@@ -62,4 +71,11 @@ __all__ = [
     "HousingUnit",
     "UnitAttribution",
     "LandRegistryRecord",
+    "FinancingCommission",
+    "CommissionParticipant",
+    "CommissionAgendaItem",
+    "CommissionDecision",
+    "FinancingOffer",
+    "Disbursement",
+    "PartnerExchange",
 ]

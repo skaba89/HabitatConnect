@@ -1,0 +1,42 @@
+{
+  "campaign": "AGUIFIL-V71-V110",
+  "updated_at": "2026-12-11T23:55:00+01:00",
+  "canonical_repo": "https://github.com/skaba89/HabitatConnect.git",
+  "maturity": {
+    "main_approx": 45,
+    "tip_v75_estimated": 70,
+    "production_gate_min": 90,
+    "target_v110": 99,
+    "note": "PR #19 merged to main; collections PR #9 still open; V71–V80 on stacked branches not on main"
+  },
+  "open_prs": {
+    "9": {
+      "title": "Collections API — paiements, DPD, dossiers",
+      "status": "open_mergeable_human_validation",
+      "action": "no auto-merge"
+    },
+    "19": {
+      "title": "Financing SaaS V21–V30 tip → main",
+      "status": "MERGED",
+      "merged_at": "2026-12-11T22:46:10Z"
+    },
+    "20": {
+      "title": "V71–V74 instruction",
+      "base": "main",
+      "status": "open_ci_fix_pushed",
+      "action": "no auto-merge"
+    }
+  },
+  "workstreams": {
+    "A_g0": { "status": "done", "branch": "cursor/v41-v50-recouvrement-api-c7cf" },
+    "B_v71_v74": { "status": "pr_open", "branch": "cursor/aguifil-v71-v74-instruction-c7cf", "pr": 20 },
+    "C_v75_v80": { "status": "in_progress", "branch": "cursor/aguifil-v75-v80-financement-c7cf" },
+    "D_v81_v85": { "status": "queued", "branch": "cursor/aguifil-v81-v85-immobilier-sig-c7cf" },
+    "E_v86_v90": { "status": "queued", "branch": "cursor/aguifil-v86-v90-attribution-c7cf" },
+    "F_v91_v95": { "status": "queued", "branch": "cursor/aguifil-v91-v95-finance-c7cf" },
+    "G_v96_v100": { "status": "queued", "branch": "cursor/aguifil-v96-v100-pilotage-c7cf" },
+    "H_v101_v105": { "status": "queued", "branch": "cursor/aguifil-v101-v105-ai-integration-c7cf" },
+    "I_v106_v109": { "status": "queued", "branch": "cursor/aguifil-v106-v109-security-c7cf" },
+    "J_ux_v110": { "status": "queued", "note": "premium UI already merged via PR #18" }
+  }
+}

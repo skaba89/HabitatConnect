@@ -22,3 +22,7 @@ Champs ajoutés sur `housing_applications` : emploi, ancienneté, autres dettes,
 ## Migration
 
 `c7f1a71b0001` — après `a7f3e91c2b44`.
+
+## Suite V75–V80
+
+Après `commission_ready` : séance de commission → décision humaine → offre versionnée → acceptation → contrat / échéancier existant → décaissement (double contrôle). Voir `docs/FINANCING_COMMISSION.md` et migration `d8e2b82c0002`.

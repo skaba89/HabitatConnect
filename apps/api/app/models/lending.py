@@ -160,7 +160,14 @@ class GuaranteeCommitment(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMi
     )
     amount_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="reserved")
+    # reserved | active | released | expired | cancelled
     notes: Mapped[str | None] = mapped_column(Text)
+    expires_on: Mapped[date | None] = mapped_column(Date)
+    released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    release_reason: Mapped[str | None] = mapped_column(Text)
+    released_by: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
 
 
 class SubsidyAward(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMixin):
