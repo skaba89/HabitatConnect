@@ -8,7 +8,9 @@ from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
 from app.db.session import Base, SessionLocal, engine
-from app.models import Organization, Role, User, UserRole
+from datetime import UTC, datetime
+
+from app.models import EligibilityRuleSet, Organization, Role, User, UserRole
 
 
 DEFAULT_ROLES = [
@@ -107,6 +109,64 @@ def seed(db: Session | None = None) -> None:
                         monthly_income_gnf=4500000,
                     )
                 )
+
+    ruleset = (
+        db.query(EligibilityRuleSet)
+        .filter(
+            EligibilityRuleSet.organization_id == org.id,
+            EligibilityRuleSet.code == "logement_social_v1",
+            EligibilityRuleSet.version == 1,
+        )
+        .first()
+    )
+    if not ruleset:
+        # Hypothèses métier — à valider institutionnellement (pas des procédures AGUIFIL officielles)
+        demo_rules = [
+            {
+                "code": "NAT_GN",
+                "type": "nationality_equals",
+                "value": "GN",
+                "message": "Nationalité guinéenne requise (hypothèse / fait public cité)",
+            },
+            {
+                "code": "KYC_OK",
+                "type": "kyc_status_in",
+                "values": ["verified", "verified_synthetic"],
+                "message": "KYC vérifié requis",
+            },
+            {
+                "code": "INCOME_MIN",
+                "type": "min_income_gnf",
+                "value": "1500000",
+                "message": "Revenu mensuel minimum indicatif (hypothèse métier)",
+            },
+            {
+                "code": "SUBMITTED",
+                "type": "application_submitted",
+                "message": "Demande soumise",
+            },
+            {
+                "code": "REGION",
+                "type": "required_field",
+                "field": "desired_region",
+                "message": "Région souhaitée renseignée",
+            },
+        ]
+        db.add(
+            EligibilityRuleSet(
+                organization_id=org.id,
+                code="logement_social_v1",
+                name="Éligibilité logement social (démo)",
+                description=(
+                    "Jeu de règles synthétique pour démonstration. "
+                    "Ne constitue pas une procédure officielle AGUIFIL."
+                ),
+                version=1,
+                is_active=True,
+                rules_json=json.dumps(demo_rules, ensure_ascii=False),
+                published_at=datetime.now(UTC),
+            )
+        )
 
     db.commit()
     if owns_session:
