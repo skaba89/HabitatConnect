@@ -66,34 +66,33 @@ export default function RegisterPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
       <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="pointer-events-none absolute inset-0 hl-wave opacity-70" aria-hidden />
         <div className="relative z-10">
           <HabitaLinkLogo inverted />
         </div>
         <div className="relative z-10 max-w-md">
           <p className="hl-eyebrow text-mint">Portail citoyen</p>
-          <h2 className="hl-display mt-6 text-[clamp(2.4rem,4vw,3.75rem)] text-white">
+          <h2 className="font-heading mt-6 text-[clamp(2.2rem,4vw,3.5rem)] font-extrabold tracking-[-0.04em]">
             Déposez.
             <span className="mt-1 block text-mint">Suivez.</span>
           </h2>
           <div className="hl-gold-rule mt-8" />
-          <p className="mt-6 text-sm leading-relaxed text-white/60">
+          <p className="mt-6 text-sm leading-relaxed text-white/65">
             Espace personnel, pièces justificatives, simulation et suivi — dans
             un environnement de démonstration contrôlé.
           </p>
         </div>
-        <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/35">
+        <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/40">
           HabitaLink 360 · DSIG Consulting
         </p>
       </aside>
 
-      <div className="relative flex flex-col justify-center bg-[#fbfdff] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
-        <div className="relative mx-auto w-full max-w-md animate-fade-up">
+      <div className="flex flex-col justify-center bg-[#f5f7f4] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
+        <div className="mx-auto w-full max-w-md animate-fade-up">
           <Link href="/" className="mb-10 inline-block lg:hidden">
             <HabitaLinkLogo />
           </Link>
           <p className="hl-eyebrow text-brand">Nouveau dossier</p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.05em] text-brand-deep md:text-5xl">
+          <h1 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-brand-deep md:text-5xl">
             Inscription
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -102,7 +101,7 @@ export default function RegisterPage() {
 
           <form onSubmit={onSubmit} className="mt-10 space-y-4" noValidate>
             <div className="space-y-2">
-              <Label htmlFor="fullName" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
+              <Label htmlFor="fullName" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
                 Nom complet
               </Label>
               <Input
@@ -112,12 +111,12 @@ export default function RegisterPage() {
                   setFullName(e.target.value);
                   setFieldError(null);
                 }}
-                className="h-11 rounded-xl border-border/90 bg-white"
+                className="h-11 rounded-xl"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
+              <Label htmlFor="phone" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
                 Téléphone
               </Label>
               <Input
@@ -127,12 +126,12 @@ export default function RegisterPage() {
                   setPhone(e.target.value);
                   setFieldError(null);
                 }}
-                className="h-11 rounded-xl border-border/90 bg-white"
+                className="h-11 rounded-xl"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
+              <Label htmlFor="email" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
                 E-mail (optionnel)
               </Label>
               <Input
@@ -140,11 +139,11 @@ export default function RegisterPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 rounded-xl border-border/90 bg-white"
+                className="h-11 rounded-xl"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
+              <Label htmlFor="password" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
                 Mot de passe
               </Label>
               <Input
@@ -156,11 +155,10 @@ export default function RegisterPage() {
                   setFieldError(null);
                 }}
                 autoComplete="new-password"
-                className="h-11 rounded-xl border-border/90 bg-white"
+                className="h-11 rounded-xl"
                 required
               />
             </div>
-
             {fieldError ? (
               <p
                 className="rounded-xl border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
@@ -169,10 +167,9 @@ export default function RegisterPage() {
                 {fieldError}
               </p>
             ) : null}
-
             <Button
               type="submit"
-              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#14352f]"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#0f3a30]"
               disabled={loading}
             >
               {loading ? "Création…" : "Créer mon compte"}
@@ -181,26 +178,10 @@ export default function RegisterPage() {
 
           <p className="mt-8 text-sm text-muted-foreground">
             Déjà inscrit ?{" "}
-            <Link
-              href="/connexion"
-              className="font-bold text-brand underline-offset-4 hover:underline"
-            >
+            <Link href="/connexion" className="font-bold text-brand underline-offset-4 hover:underline">
               Se connecter
             </Link>
           </p>
-
-          <div className="mt-10 border-t border-border/70 pt-6 text-xs leading-relaxed text-muted-foreground">
-            <p className="font-bold uppercase tracking-[0.14em] text-foreground/70">
-              Compte de démo existant
-            </p>
-            <p className="mt-2">
-              Domaine{" "}
-              <code className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] text-foreground">
-                *@demo.habitalink.local
-              </code>
-              . Identifiants fournis hors interface.
-            </p>
-          </div>
         </div>
       </div>
     </div>
