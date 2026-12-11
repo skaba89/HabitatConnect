@@ -9,4 +9,5 @@
 - Positionnement : SaaS institutionnel DSIG Consulting, **pas un MVP**
 - Tests API : **19 passed** (`ruff` clean) — voir `QUALITY_EVIDENCE.md`
 - Livré (API) : programmes immobiliers, parcelles, logements (Decimal GNF), attributions HITL, registre foncier, seed synthétique, RLS policies
+- **Admin / ops (V61, space 8)** : console `/admin` (orgs, users, rôles, santé intégrations soft-fetch) — branche `cursor/v61-admin-ops-c7cf`
 - Écarts connus : UI carte SIG absente, E2E Playwright absent, CI sur rôle `habitalink_app` encore partielle, pas de partenariat AGUIFIL revendiqué
