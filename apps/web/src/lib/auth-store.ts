@@ -45,9 +45,10 @@ export function spaceHome(space: string): string {
     case "patrimoine":
       return "/patrimoine";
     case "director":
+      return "/direction";
     case "admin":
     case "superadmin":
-      return "/direction";
+      return "/admin";
     default:
       return "/citoyen";
   }

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Bell,
   Building2,
+  Cable,
   FileText,
   FolderOpen,
   Landmark,
@@ -71,8 +72,11 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
     { href: "/direction/audit", label: "Journal d'audit", icon: Building2 },
   ],
   admin: [
-    { href: "/direction", label: "Cockpit", icon: LayoutDashboard },
-    { href: "/direction/audit", label: "Journal d'audit", icon: Building2 },
+    { href: "/admin", label: "Synthèse", icon: LayoutDashboard },
+    { href: "/admin/organisations", label: "Organisations", icon: Building2 },
+    { href: "/admin/utilisateurs", label: "Utilisateurs", icon: Users },
+    { href: "/admin/roles", label: "Rôles", icon: ShieldCheck },
+    { href: "/admin/integrations", label: "Intégrations", icon: Cable },
   ],
   promoter: [
     { href: "/promoteur", label: "Programmes", icon: Building2 },
