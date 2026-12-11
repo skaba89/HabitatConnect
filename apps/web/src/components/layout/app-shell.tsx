@@ -70,6 +70,8 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
   finance_officer: [
     { href: "/finance", label: "Portefeuille prêts", icon: Wallet },
     { href: "/finance/garanties", label: "Fonds de garantie", icon: ShieldCheck },
+    { href: "/finance/offres", label: "Offres", icon: FileText },
+    { href: "/finance/decaissements", label: "Décaissements", icon: Landmark },
     { href: "/finance/simulations", label: "Simulations", icon: Calculator },
   ],
   bank_partner: [
@@ -77,6 +79,7 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
   ],
   director: [
     { href: "/direction", label: "Cockpit", icon: LayoutDashboard },
+    { href: "/direction/commission", label: "Commission", icon: ClipboardList },
     { href: "/direction/audit", label: "Journal d'audit", icon: Building2 },
   ],
   admin: [
