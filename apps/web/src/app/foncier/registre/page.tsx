@@ -29,6 +29,7 @@ import { listLandRegistry } from "@/lib/api";
 
 const NAV = [
   { href: "/foncier", label: "Parcelles" },
+  { href: "/foncier/carte", label: "Carte SIG" },
   { href: "/foncier/registre", label: "Registre foncier" },
   { href: "/foncier/rattachement", label: "Rattachement programme" },
 ];

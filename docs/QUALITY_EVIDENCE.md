@@ -15,7 +15,7 @@
 | **axe-core a11y** | landing + `/connexion` — 0 violation serious/critical WCAG 2.1 A/AA | 2026-12-11 (Europe/Paris) |
 | CI job `api` | lint → ensure `habitalink_app` → pytest → **pytest `-m rls_role`** | 2026-12-11 |
 | CI job `e2e` | build Next.js → `next start` `:3471` → Playwright Chromium | 2026-12-11 |
-| Score maturité | **55/100** (docs/MATURITY_SCORE.md) | 2026-12-11 |
+| Score maturité | **56/100** (docs/MATURITY_SCORE.md) | 2026-12-11 |
 
 ## RLS sous rôle applicatif (leadership)
 
