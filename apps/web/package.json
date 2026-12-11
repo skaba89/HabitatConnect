@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 3456",
     "start:e2e": "next start -H 127.0.0.1 -p 3471",
+    "start:perf": "next start -H 127.0.0.1 -p 3473",
     "lint": "eslint",
     "test:e2e": "playwright test --project=web-smoke",
     "test:e2e:api": "playwright test --project=api-dependent",
     "test:e2e:all": "playwright test",
-    "test:e2e:install": "playwright install chromium"
+    "test:e2e:install": "playwright install chromium",
+    "test:perf": "PLAYWRIGHT_PROJECT=perf PLAYWRIGHT_PORT=3473 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3473 playwright test --project=perf"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

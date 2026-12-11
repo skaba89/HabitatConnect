@@ -6,8 +6,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { HabitaLinkLogo } from "@/components/brand/logo";
-import { AmbientGlow } from "@/components/motion/ambient-glow";
-import { FadeUp } from "@/components/motion/fade-up";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -66,47 +64,46 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
-      <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-10 xl:p-12">
-        <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
-        <AmbientGlow className="left-8 top-20 h-52 w-52" tone="brand" />
-        <AmbientGlow className="-right-8 bottom-16 h-60 w-60" tone="gold" />
+    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
+      <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="relative z-10">
           <HabitaLinkLogo inverted />
         </div>
         <div className="relative z-10 max-w-md">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold/90">
-            Portail citoyen
-          </p>
-          <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight xl:text-4xl">
-            Déposez et suivez votre demande de logement.
+          <p className="hl-eyebrow text-mint">Portail citoyen</p>
+          <h2 className="font-heading mt-6 text-[clamp(2.2rem,4vw,3.5rem)] font-extrabold tracking-[-0.04em]">
+            Déposez.
+            <span className="mt-1 block text-mint">Suivez.</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-white/70">
-            Création d&apos;espace personnel, dépôt de pièces, simulation et
-            suivi — dans un environnement de démonstration contrôlé.
+          <div className="hl-gold-rule mt-8" />
+          <p className="mt-6 text-sm leading-relaxed text-white/65">
+            Espace personnel, pièces justificatives, simulation et suivi — dans
+            un environnement de démonstration contrôlé.
           </p>
         </div>
-        <p className="relative z-10 text-xs text-white/45">
+        <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/40">
           HabitaLink 360 · DSIG Consulting
         </p>
       </aside>
 
-      <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-12 xl:px-16">
-        <FadeUp className="mx-auto w-full max-w-md">
-          <Link href="/" className="mb-8 inline-block lg:hidden">
+      <div className="flex flex-col justify-center bg-[#f5f7f4] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
+        <div className="mx-auto w-full max-w-md animate-fade-up">
+          <Link href="/" className="mb-10 inline-block lg:hidden">
             <HabitaLinkLogo />
           </Link>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight">
-            Inscription citoyenne
+          <p className="hl-eyebrow text-brand">Nouveau dossier</p>
+          <h1 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-brand-deep md:text-5xl">
+            Inscription
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Créez votre espace personnel pour déposer et suivre une demande de
-            logement.
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Créez votre espace pour déposer et suivre une demande de logement.
           </p>
 
-          <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
+          <form onSubmit={onSubmit} className="mt-10 space-y-4" noValidate>
             <div className="space-y-2">
-              <Label htmlFor="fullName">Nom complet</Label>
+              <Label htmlFor="fullName" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                Nom complet
+              </Label>
               <Input
                 id="fullName"
                 value={fullName}
@@ -114,13 +111,14 @@ export default function RegisterPage() {
                   setFullName(e.target.value);
                   setFieldError(null);
                 }}
-                autoComplete="name"
-                aria-invalid={!!fieldError}
+                className="h-11 rounded-xl"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Téléphone</Label>
+              <Label htmlFor="phone" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                Téléphone
+              </Label>
               <Input
                 id="phone"
                 value={phone}
@@ -128,23 +126,26 @@ export default function RegisterPage() {
                   setPhone(e.target.value);
                   setFieldError(null);
                 }}
-                autoComplete="tel"
-                aria-invalid={!!fieldError}
+                className="h-11 rounded-xl"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail (optionnel)</Label>
+              <Label htmlFor="email" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                E-mail (optionnel)
+              </Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
+                className="h-11 rounded-xl"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password" className="text-[0.7rem] font-bold uppercase tracking-[0.12em]">
+                Mot de passe
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -154,54 +155,34 @@ export default function RegisterPage() {
                   setFieldError(null);
                 }}
                 autoComplete="new-password"
-                minLength={8}
-                aria-invalid={!!fieldError}
+                className="h-11 rounded-xl"
                 required
               />
-              <p className="text-[11px] text-muted-foreground">
-                Minimum 8 caractères.
-              </p>
             </div>
-
             {fieldError ? (
               <p
-                className="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                className="rounded-xl border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
                 role="alert"
               >
                 {fieldError}
               </p>
             ) : null}
-
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button
+              type="submit"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#0f3a30]"
+              disabled={loading}
+            >
               {loading ? "Création…" : "Créer mon compte"}
             </Button>
           </form>
 
-          <p className="mt-6 text-sm text-muted-foreground">
+          <p className="mt-8 text-sm text-muted-foreground">
             Déjà inscrit ?{" "}
-            <Link
-              href="/connexion"
-              className="font-medium text-brand underline-offset-4 hover:underline"
-            >
+            <Link href="/connexion" className="font-bold text-brand underline-offset-4 hover:underline">
               Se connecter
             </Link>
           </p>
-
-          <div className="mt-8 rounded-xl border border-border/80 bg-white/70 p-4 text-xs leading-relaxed text-muted-foreground dark:bg-card/60">
-            <p className="font-medium text-foreground/80">Compte de démo existant</p>
-            <p className="mt-1.5">
-              Utilisez un identifiant{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
-                *@demo.habitalink.local
-              </code>{" "}
-              et le mot de passe{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
-                HabitaLink!2026
-              </code>{" "}
-              depuis la page connexion.
-            </p>
-          </div>
-        </FadeUp>
+        </div>
       </div>
     </div>
   );

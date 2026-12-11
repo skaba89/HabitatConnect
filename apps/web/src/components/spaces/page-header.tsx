@@ -16,17 +16,15 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "mb-6 flex flex-col gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-end sm:justify-between",
+        "mb-7 flex flex-col gap-4 border-b border-border/50 pb-6 sm:flex-row sm:items-end sm:justify-between",
         className,
       )}
     >
-      <div className="min-w-0 space-y-1.5">
+      <div className="min-w-0 space-y-2">
         {eyebrow ? (
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-brand">
-            {eyebrow}
-          </p>
+          <p className="hl-eyebrow text-brand">{eyebrow}</p>
         ) : null}
-        <h2 className="font-heading text-xl font-semibold tracking-tight text-brand-deep md:text-2xl">
+        <h2 className="font-heading text-2xl font-bold tracking-[-0.03em] text-brand-deep md:text-3xl">
           {title}
         </h2>
         {description ? (

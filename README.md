@@ -39,13 +39,14 @@ Comptes démo (mot de passe `HabitaLink!2026`) :
 - `direction@demo.habitalink.local`
 - `admin@demo.habitalink.local`
 
-## Qualité (E2E)
+## Qualité (E2E + perf)
 
 ```bash
 cd apps/web
 npm ci && npm run test:e2e:install
 npm run build
 npm run test:e2e          # web-smoke + axe (port 3471) — job CI `e2e`
+npm run test:perf         # budgets TTFB/FCP (port 3473) — job CI `perf`
 # API seedée sur :8765 :
 PLAYWRIGHT_API_READY=1 npm run test:e2e:api
 ```

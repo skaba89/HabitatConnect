@@ -24,8 +24,14 @@ import {
 import { HabitaLinkLogo } from "@/components/brand/logo";
 import { LoadingState } from "@/components/ux/loading-state";
 import { Button } from "@/components/ui/button";
-import { clearSession, loadSession, spaceHome, spaceLabel } from "@/lib/auth-store";
-import type { TokenResponse } from "@/lib/api";
+import {
+  clearSession,
+  loadSession,
+  saveSession,
+  spaceHome,
+  spaceLabel,
+} from "@/lib/auth-store";
+import { apiFetch, type TokenResponse, type UserMeResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   Sheet,
@@ -103,6 +109,17 @@ function isNavActive(pathname: string, href: string, home: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function sessionFromMe(local: TokenResponse, me: UserMeResponse): TokenResponse {
+  return {
+    ...local,
+    user_id: me.id,
+    organization_id: me.organization_id,
+    full_name: me.full_name,
+    space: me.is_superadmin ? "admin" : me.space,
+    roles: me.roles,
+  };
+}
+
 export function AppShell({
   children,
   title,
@@ -112,16 +129,58 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [session] = useState<TokenResponse | null>(() => loadSession());
+  const [session, setSession] = useState<TokenResponse | null>(null);
+  const [ready, setReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (!session) {
-      router.replace("/connexion");
+    let cancelled = false;
+
+    async function verifySession() {
+      const local = loadSession();
+      if (!local?.access_token) {
+        if (!cancelled) {
+          setSession(null);
+          setReady(true);
+          router.replace("/connexion");
+        }
+        return;
+      }
+
+      try {
+        const me = await apiFetch<UserMeResponse>("/api/v1/auth/me", {
+          token: local.access_token,
+        });
+        const verified = sessionFromMe(local, me);
+        saveSession(verified);
+        if (!cancelled) {
+          setSession(verified);
+          setReady(true);
+        }
+      } catch {
+        clearSession();
+        if (!cancelled) {
+          setSession(null);
+          setReady(true);
+          router.replace("/connexion");
+        }
+      }
     }
-  }, [router, session]);
+
+    void verifySession();
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   const home = session ? spaceHome(session.space) : "/citoyen";
+
+  useEffect(() => {
+    if (!ready || !session) return;
+    if (!pathname.startsWith(home)) {
+      router.replace(home);
+    }
+  }, [ready, session, pathname, home, router]);
 
   const items = useMemo(() => {
     if (!session) return [];
@@ -131,11 +190,11 @@ export function AppShell({
     );
   }, [session]);
 
-  if (!session) {
+  if (!ready || !session) {
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm">
-          <LoadingState label="Chargement de la session…" rows={4} />
+          <LoadingState label="Vérification de la session…" rows={4} />
         </div>
       </div>
     );
@@ -158,10 +217,10 @@ export function AppShell({
             onClick={() => setMobileOpen(false)}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70",
+              "group relative flex items-center gap-3 rounded-sm px-3 py-2.5 text-[0.8125rem] tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70",
               active
-                ? "bg-sidebar-accent text-sidebar-primary shadow-[inset_3px_0_0_0_var(--sidebar-primary)]"
-                : "text-sidebar-foreground/80 hover:bg-sidebar-accent/55 hover:text-sidebar-foreground",
+                ? "bg-sidebar-accent text-sidebar-primary shadow-[inset_2px_0_0_0_var(--sidebar-primary)]"
+                : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
             )}
           >
             <Icon
@@ -188,12 +247,12 @@ export function AppShell({
             <HabitaLinkLogo inverted />
           </Link>
         </div>
-        <div className="px-3 pt-3">
-          <div className="rounded-lg border border-sidebar-border/70 bg-black/15 px-3 py-2">
-            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-sidebar-foreground/50">
+        <div className="px-3 pt-4">
+          <div className="border border-sidebar-border/60 bg-black/20 px-3 py-2.5">
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.22em] text-sidebar-foreground/40">
               Espace actif
             </p>
-            <p className="mt-1 text-sm font-medium text-sidebar-primary">
+            <p className="mt-1 text-base font-extrabold tracking-[-0.03em] text-sidebar-primary">
               {spaceLabel(session.space)}
             </p>
           </div>
@@ -205,11 +264,11 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/70 bg-white/85 px-4 py-3 backdrop-blur-md dark:bg-card/80">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#f5f7f4]/92 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
-                className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+                className="inline-flex size-9 items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
                 aria-label="Ouvrir le menu de navigation"
               >
                 <Menu className="h-4 w-4" />
@@ -231,12 +290,12 @@ export function AppShell({
               </SheetContent>
             </Sheet>
             <div className="min-w-0">
-              <h1 className="font-heading truncate text-lg font-semibold tracking-tight">
+              <h1 className="truncate text-xl font-extrabold tracking-[-0.04em] md:text-2xl">
                 {title}
               </h1>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="mt-0.5 truncate text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {session.full_name}
-                <span className="mx-1.5 text-border">·</span>
+                <span className="mx-2 text-border">·</span>
                 <span className="text-brand">{spaceLabel(session.space)}</span>
               </p>
             </div>

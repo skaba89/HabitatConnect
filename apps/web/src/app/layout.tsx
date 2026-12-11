@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const manrope = Manrope({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
@@ -12,25 +12,44 @@ const manrope = Manrope({
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  // Domaine canonique cible produit (hors prod tant que gate < 90).
+  metadataBase: new URL("https://habitalink.dsig-consulting.com"),
   title: {
     default: "HabitaLink 360",
     template: "%s · HabitaLink 360",
   },
   description:
-    "Plateforme souveraine de financement du logement et de gestion immobilière institutionnelle — éditée par DSIG Consulting.",
+    "Plateforme institutionnelle de financement du logement et de gestion immobilière — éditée par DSIG Consulting (démonstration privée, données synthétiques).",
   applicationName: "HabitaLink 360",
   manifest: "/manifest.webmanifest",
+  robots: "index, follow",
+  keywords: [
+    "HabitaLink 360",
+    "financement logement",
+    "DSIG Consulting",
+    "Guinée",
+    "PropTech",
+  ],
+  openGraph: {
+    title: "HabitaLink 360",
+    description:
+      "Financement du logement maîtrisé — plateforme institutionnelle DSIG Consulting.",
+    locale: "fr_FR",
+    type: "website",
+    siteName: "HabitaLink 360",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${manrope.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         {children}
