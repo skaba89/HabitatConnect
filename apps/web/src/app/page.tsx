@@ -19,21 +19,24 @@ export default function MarketingPage() {
           tone="brand"
         />
 
-        <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 md:px-6">
-          <HabitaLinkLogo inverted />
-          <div className="flex items-center gap-2">
+        <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 md:px-6">
+          <HabitaLinkLogo inverted className="min-w-0" />
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button
               variant="ghost"
+              nativeButton={false}
               className="text-white/85 hover:bg-white/10 hover:text-white"
               render={<Link href="/connexion" />}
             >
               Connexion
             </Button>
             <Button
+              nativeButton={false}
               className="bg-gold text-brand-deep hover:bg-gold/90"
               render={<Link href="/inscription" />}
             >
-              Créer un compte
+              <span className="sm:hidden">S&apos;inscrire</span>
+              <span className="hidden sm:inline">Créer un compte</span>
             </Button>
           </div>
         </header>
@@ -60,6 +63,7 @@ export default function MarketingPage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Button
                 size="lg"
+                nativeButton={false}
                 className="bg-white text-brand-deep hover:bg-white/90"
                 render={<Link href="/inscription" />}
               >
@@ -69,6 +73,7 @@ export default function MarketingPage() {
               <Button
                 size="lg"
                 variant="outline"
+                nativeButton={false}
                 className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
                 render={<Link href="/connexion" />}
               >
