@@ -1,13 +1,23 @@
 "use client";
 
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/layout/app-shell";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PageHeader,
+  SectionPanel,
+  SectionReveal,
+  StatusPill,
+  WorkflowTimeline,
+} from "@/components/spaces";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, formatGnf } from "@/lib/api";
 import { useSessionToken } from "@/hooks/use-session-token";
 
 type HousingApp = { id: string; reference: string; status: string };
@@ -31,34 +41,38 @@ export default function CitizenFinancingPage() {
   const [rate, setRate] = useState("7.5");
   const [down, setDown] = useState("20000000");
   const [bankId, setBankId] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  async function refresh(accessToken: string) {
-    const [a, l, b] = await Promise.all([
-      apiFetch<HousingApp[]>("/api/v1/applications/mine", { token: accessToken }),
-      apiFetch<Loan[]>("/api/v1/lending/loans/mine", { token: accessToken }),
-      apiFetch<Bank[]>("/api/v1/lending/banks", { token: accessToken }),
-    ]);
-    startTransition(() => {
-      setApps(a);
-      setLoans(l);
-      setBanks(b);
-      if (!housingId && a[0]) setHousingId(a[0].id);
-      if (!bankId && b[0]) setBankId(b[0].id);
-    });
-  }
+  const refresh = useCallback(async (accessToken: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [a, l, b] = await Promise.all([
+        apiFetch<HousingApp[]>("/api/v1/applications/mine", { token: accessToken }),
+        apiFetch<Loan[]>("/api/v1/lending/loans/mine", { token: accessToken }),
+        apiFetch<Bank[]>("/api/v1/lending/banks", { token: accessToken }),
+      ]);
+      startTransition(() => {
+        setApps(a);
+        setLoans(l);
+        setBanks(b);
+        setHousingId((prev) => prev || a[0]?.id || "");
+        setBankId((prev) => prev || b[0]?.id || "");
+        setLoading(false);
+      });
+    } catch (e) {
+      startTransition(() => {
+        setError(e instanceof Error ? e.message : "Erreur");
+        setLoading(false);
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (!token) return;
-    void (async () => {
-      try {
-        await refresh(token);
-      } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Erreur");
-      }
-    })();
-    // Intentional: load once per token change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+    void refresh(token);
+  }, [token, refresh]);
 
   async function submitLoan(e: React.FormEvent) {
     e.preventDefault();
@@ -86,78 +100,139 @@ export default function CitizenFinancingPage() {
 
   return (
     <AppShell title="Demande de financement">
-      <div className="grid gap-8 lg:grid-cols-2">
-        <form
-          onSubmit={submitLoan}
-          className="space-y-4 rounded-2xl border border-border bg-white/80 p-6"
-        >
-          <p className="text-sm text-muted-foreground">
-            SaaS DSIG — parcours de financement institutionnel. Les barèmes
-            restent des hypothèses jusqu&apos;à validation métier.
-          </p>
-          <div className="space-y-2">
-            <Label>Demande de logement</Label>
-            <select
-              className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
-              value={housingId}
-              onChange={(e) => setHousingId(e.target.value)}
-            >
-              {apps.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.reference} ({a.status})
-                </option>
-              ))}
-            </select>
+      <SectionReveal>
+        <PageHeader
+          eyebrow="Citoyen · Finance"
+          title="Demande de financement"
+          description="Parcours SaaS DSIG — les barèmes restent des hypothèses jusqu'à validation métier institutionnelle."
+        />
+      </SectionReveal>
+
+      {loading && <LoadingState rows={5} />}
+      {!loading && error && (
+        <ErrorState description={error} onRetry={() => token && void refresh(token)} />
+      )}
+
+      {!loading && !error && (
+        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <SectionReveal delayMs={40}>
+            <SectionPanel>
+              <form onSubmit={submitLoan} className="space-y-4">
+                <div className="space-y-2">
+                  <Label>Demande de logement</Label>
+                  <select
+                    className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                    value={housingId}
+                    onChange={(e) => setHousingId(e.target.value)}
+                  >
+                    {apps.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.reference} ({a.status})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Banque partenaire souhaitée</Label>
+                  <select
+                    className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                    value={bankId}
+                    onChange={(e) => setBankId(e.target.value)}
+                  >
+                    {banks.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label>Principal (GNF)</Label>
+                    <Input value={principal} onChange={(e) => setPrincipal(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Apport (GNF)</Label>
+                    <Input value={down} onChange={(e) => setDown(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Durée (mois)</Label>
+                    <Input value={term} onChange={(e) => setTerm(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Taux annuel (%)</Label>
+                    <Input value={rate} onChange={(e) => setRate(e.target.value)} />
+                  </div>
+                </div>
+                <Button type="submit" disabled={!housingId}>
+                  Soumettre la demande de prêt
+                </Button>
+              </form>
+            </SectionPanel>
+          </SectionReveal>
+
+          <div className="space-y-6">
+            <SectionReveal delayMs={80}>
+              <SectionPanel>
+                <h3 className="mb-4 font-heading text-lg font-semibold">Mes dossiers prêt</h3>
+                {loans.length === 0 ? (
+                  <EmptyState
+                    title="Aucun financement"
+                    description="Soumettez une demande liée à un dossier de logement pour démarrer l'instruction financière."
+                  />
+                ) : (
+                  <ul className="divide-y divide-border/70">
+                    {loans.map((l) => (
+                      <li
+                        key={l.id}
+                        className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                      >
+                        <div>
+                          <div className="font-medium">{l.reference}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {formatGnf(l.requested_principal_gnf)} · {l.requested_term_months}{" "}
+                            mois
+                          </div>
+                        </div>
+                        <StatusPill status={l.status} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </SectionPanel>
+            </SectionReveal>
+            <SectionReveal delayMs={120}>
+              <SectionPanel>
+                <h3 className="mb-3 font-heading text-base font-semibold">
+                  Chaîne de traitement
+                </h3>
+                <WorkflowTimeline
+                  steps={[
+                    {
+                      id: "a",
+                      label: "Dépôt citoyen",
+                      detail: "Demande liée au dossier logement",
+                      state: loans.length ? "done" : "current",
+                    },
+                    {
+                      id: "b",
+                      label: "Instruction finance",
+                      detail: "Échéancier et fonds de garantie",
+                      state: loans.length ? "current" : "todo",
+                    },
+                    {
+                      id: "c",
+                      label: "Banque partenaire",
+                      detail: "Décision d'accord de principe",
+                      state: "todo",
+                    },
+                  ]}
+                />
+              </SectionPanel>
+            </SectionReveal>
           </div>
-          <div className="space-y-2">
-            <Label>Banque partenaire souhaitée</Label>
-            <select
-              className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
-              value={bankId}
-              onChange={(e) => setBankId(e.target.value)}
-            >
-              {banks.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-2">
-            <Label>Principal (GNF)</Label>
-            <Input value={principal} onChange={(e) => setPrincipal(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Apport (GNF)</Label>
-            <Input value={down} onChange={(e) => setDown(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Durée (mois)</Label>
-            <Input value={term} onChange={(e) => setTerm(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Taux annuel (%)</Label>
-            <Input value={rate} onChange={(e) => setRate(e.target.value)} />
-          </div>
-          <Button type="submit" disabled={!housingId}>
-            Soumettre la demande de prêt
-          </Button>
-        </form>
-        <div className="space-y-3 rounded-2xl border border-border bg-white/80 p-6">
-          <h2 className="font-heading text-lg font-semibold">Mes dossiers prêt</h2>
-          {loans.map((l) => (
-            <div key={l.id} className="rounded-xl border border-border/80 p-4 text-sm">
-              <div className="font-medium">{l.reference}</div>
-              <div className="text-muted-foreground">
-                {l.status} · {l.requested_principal_gnf} GNF · {l.requested_term_months} mois
-              </div>
-            </div>
-          ))}
-          {loans.length === 0 && (
-            <p className="text-sm text-muted-foreground">Aucun financement.</p>
-          )}
         </div>
-      </div>
+      )}
     </AppShell>
   );
 }
