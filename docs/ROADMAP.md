@@ -8,3 +8,6 @@ Campagnes 5–8 : séquencées selon `docs/DEPENDENCY_GRAPH.md`.
 Interop (V51+) : contrats + stubs DSIG 360 (`/api/v1/integrations`) — registre capacités, zero live.
 
 Score cible campagne 4 : ~45–52/100 si slice API solide. Score actuel : voir `MATURITY_SCORE.md`.
+
+## Campagne AGUIFIL V71–V74 (en cours)
+Branche `cursor/aguifil-v71-v74-instruction-c7cf` : dossier unifié, règles DTI/apport/effort, analyse Decimal, workflow instruction + UI `/instructeur/instruction`. Hypothèses dans `FINANCIAL_RULES.md`.

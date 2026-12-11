@@ -107,6 +107,7 @@ def submit_application(
         raise HTTPException(status_code=409, detail="Demande déjà soumise")
     app.is_submitted = True
     app.status = "submitted"
+    app.instruction_stage = "submitted"
     write_audit(
         db,
         action="application.submit",

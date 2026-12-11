@@ -11,6 +11,7 @@ from app.api.v1.routes import (
     eligibility,
     finance,
     immobilier,
+    instruction,
     integrations,
     lending,
     notifications,
@@ -25,6 +26,7 @@ api_router.include_router(lending.router)
 api_router.include_router(immobilier.router)
 api_router.include_router(documents.router)
 api_router.include_router(eligibility.router)
+api_router.include_router(instruction.router)
 api_router.include_router(notifications.router)
 api_router.include_router(claims.router)
 api_router.include_router(admin.router)

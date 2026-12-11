@@ -20,6 +20,8 @@ TENANT_TABLES = [
     "citizen_profiles",
     "households",
     "housing_applications",
+    "instruction_events",
+    "financial_analysis_snapshots",
     "financing_simulations",
     "documents",
     "eligibility_rule_sets",

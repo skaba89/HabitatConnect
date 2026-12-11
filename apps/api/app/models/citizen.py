@@ -4,6 +4,7 @@ from decimal import Decimal
 from sqlalchemy import (
     Boolean,
     ForeignKey,
+    Integer,
     Numeric,
     String,
     Text,
@@ -71,6 +72,23 @@ class HousingApplication(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMix
     desired_region: Mapped[str | None] = mapped_column(String(64))
     desired_commune: Mapped[str | None] = mapped_column(String(128))
     requested_amount_gnf: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    employment_status: Mapped[str | None] = mapped_column(String(64))
+    employer_tenure_months: Mapped[int | None] = mapped_column(Integer)
+    other_monthly_debt_gnf: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    down_payment_gnf: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    property_price_gnf: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    project_type: Mapped[str | None] = mapped_column(String(64))
+    project_description: Mapped[str | None] = mapped_column(Text)
+    household_composition_json: Mapped[str | None] = mapped_column(Text)
+    instruction_stage: Mapped[str] = mapped_column(
+        String(32), default="draft", nullable=False
+    )
+    assigned_instructor_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     eligibility_status: Mapped[str] = mapped_column(
         String(32), default="not_evaluated", nullable=False
     )
@@ -79,3 +97,52 @@ class HousingApplication(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMix
     is_submitted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     citizen: Mapped[CitizenProfile] = relationship(back_populates="applications")
+
+
+class InstructionEvent(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMixin):
+    """Audit trail for collaborative instruction workflow (V74)."""
+
+    __tablename__ = "instruction_events"
+
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("housing_applications.id", ondelete="CASCADE"),
+        index=True,
+    )
+    actor_user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    from_stage: Mapped[str | None] = mapped_column(String(32))
+    to_stage: Mapped[str] = mapped_column(String(32), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    comment: Mapped[str | None] = mapped_column(Text)
+
+
+class FinancialAnalysisSnapshot(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMixin):
+    """Persisted Decimal financial analysis for a housing application (V73)."""
+
+    __tablename__ = "financial_analysis_snapshots"
+
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("housing_applications.id", ondelete="CASCADE"),
+        index=True,
+    )
+    created_by_user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    currency: Mapped[str] = mapped_column(String(3), nullable=False, default="GNF")
+    monthly_income_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    other_monthly_debt_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    requested_principal_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    down_payment_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    property_price_gnf: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    annual_rate_percent: Mapped[Decimal] = mapped_column(Numeric(8, 4), nullable=False)
+    term_months: Mapped[int] = mapped_column(Integer, nullable=False)
+    monthly_payment_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    debt_ratio: Mapped[Decimal] = mapped_column(Numeric(8, 4), nullable=False)
+    effort_rate: Mapped[Decimal] = mapped_column(Numeric(8, 4), nullable=False)
+    residual_income_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    max_borrowable_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    assumptions_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    scenarios_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")

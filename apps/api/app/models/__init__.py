@@ -1,5 +1,11 @@
 from app.models.audit import AuditLog
-from app.models.citizen import CitizenProfile, Household, HousingApplication
+from app.models.citizen import (
+    CitizenProfile,
+    FinancialAnalysisSnapshot,
+    Household,
+    HousingApplication,
+    InstructionEvent,
+)
 from app.models.claims import Claim
 from app.models.documents import Document
 from app.models.eligibility import EligibilityEvaluation, EligibilityRuleSet
@@ -33,6 +39,8 @@ __all__ = [
     "CitizenProfile",
     "Household",
     "HousingApplication",
+    "InstructionEvent",
+    "FinancialAnalysisSnapshot",
     "FinancingSimulation",
     "AuditLog",
     "Document",
