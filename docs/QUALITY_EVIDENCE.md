@@ -4,18 +4,20 @@
 |--------|----------|------------|
 | `pytest` apps/api (pré-V31) | 15 passed | 2026-12-11 (Europe/Paris) |
 | `pytest` apps/api (+ immobilier) | 19 passed | 2026-12-11 (Europe/Paris) |
-| `pytest -m "not rls_role"` | **22 passed** (superuser-friendly) | 2026-12-11 (Europe/Paris) |
-| `pytest -m rls_role` | **4 passed** — isolation org sous **`habitalink_app`** (login + SET ROLE + WITH CHECK) | 2026-12-11 (Europe/Paris) |
-| `pytest` apps/api (total) | **26 passed** | 2026-12-11 (Europe/Paris) |
-| `ruff check app tests` | clean | 2026-12-11 |
+| `pytest -m "not rls_role"` (tip) | 22 passed (superuser-friendly) | 2026-12-11 (Europe/Paris) |
+| `pytest -m rls_role` | 4 passed — isolation org sous **`habitalink_app`** | 2026-12-11 (Europe/Paris) |
+| `pytest` apps/api (tip + collections) | **recalculé post-rebase** | 2026-12-11 (Europe/Paris) |
+| `ruff check app tests` | clean | 2026-12-11 (Europe/Paris) |
 | Alembic V31–V40 | `a7f3e91c2b44` | 2026-12-11 |
+| Alembic V41–V50 | `b8e4d2a1c903` | 2026-12-11 (Europe/Paris) |
 | Seed démo immobilier | programmes/parcelles/unités/registre synthétiques | 2026-12-11 |
+| Seed démo recouvrement | prêt + échéances en retard + dossier `COL-DEMO-001` | 2026-12-11 (Europe/Paris) |
 | Sec-Fetch-Site middleware | inchangé (guard state-changing cross-site) | 2026-12-11 |
 | **Playwright E2E** (`web-smoke`) | landing + connexion + validation client | 2026-12-11 (Europe/Paris) |
 | **axe-core a11y** | landing + `/connexion` — 0 violation serious/critical WCAG 2.1 A/AA | 2026-12-11 (Europe/Paris) |
 | CI job `api` | lint → ensure `habitalink_app` → pytest → **pytest `-m rls_role`** | 2026-12-11 |
 | CI job `e2e` | build Next.js → `next start` `:3471` → Playwright Chromium | 2026-12-11 |
-| Score maturité | **56/100** (docs/MATURITY_SCORE.md) | 2026-12-11 |
+| Score maturité | **63/100** (docs/MATURITY_SCORE.md) | 2026-12-11 (Europe/Paris) |
 
 ## RLS sous rôle applicatif (leadership)
 
@@ -64,4 +66,6 @@ Aucun `test.skip` / test désactivé pour forcer le vert : le job CI n’invite 
 
 **Note a11y :** contraste des puces `<code>` démo sur `/connexion` corrigé (`text-foreground`) pour rendre le scan axe honnête. Les calques décoratifs `aria-hidden` sont neutralisés pendant le scan (échantillonnage couleur stable).
 
-**Non couvert dans cette tranche :** bascule runtime compose vers `habitalink_app`, UI carte SIG, Lighthouse CI, login E2E API-dependent en CI, déploiement PROD, partenariat AGUIFIL.
+**Couvert collections :** Decimal allocation, DPD math, isolation org, audit décisions sensibles, stubs paiement sans credentials, tables RLS collections.
+
+**Non couvert :** bascule runtime compose vers `habitalink_app`, Lighthouse CI, login E2E API-dependent en CI, déploiement PROD, partenariat AGUIFIL, grand livre comptable.

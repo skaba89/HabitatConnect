@@ -1,6 +1,12 @@
 from app.models.audit import AuditLog
 from app.models.citizen import CitizenProfile, Household, HousingApplication
 from app.models.claims import Claim
+from app.models.collections import (
+    CollectionAction,
+    CollectionCase,
+    PaymentAllocation,
+    PaymentRecording,
+)
 from app.models.documents import Document
 from app.models.eligibility import EligibilityEvaluation, EligibilityRuleSet
 from app.models.finance import FinancingSimulation
@@ -54,4 +60,8 @@ __all__ = [
     "HousingUnit",
     "UnitAttribution",
     "LandRegistryRecord",
+    "PaymentRecording",
+    "PaymentAllocation",
+    "CollectionCase",
+    "CollectionAction",
 ]
