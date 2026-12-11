@@ -8,17 +8,17 @@ export default function MarketingPage() {
   return (
     <div className="min-h-screen bg-brand-deep text-white">
       <section className="relative isolate flex min-h-screen flex-col overflow-hidden hl-hero-plane">
-        <div className="pointer-events-none absolute inset-0 hl-filament animate-filament" aria-hidden />
+        {/* Atmosphère organique uniquement — aucun motif en grille */}
         <div className="pointer-events-none absolute inset-0 hl-horizon" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hl-wave" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
 
-        {/* Soft violet orbs — langage DSIG */}
         <div
-          className="pointer-events-none absolute -left-24 top-1/3 h-[28rem] w-[28rem] rounded-full bg-[#704bb9]/25 blur-3xl"
+          className="pointer-events-none absolute -left-28 top-[28%] h-[26rem] w-[26rem] rounded-full bg-brand/35 blur-3xl animate-soft-drift"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute -right-16 bottom-0 h-[22rem] w-[36rem] rounded-full bg-[#d96a8f]/20 blur-3xl"
+          className="pointer-events-none absolute -right-20 bottom-[-4rem] h-[22rem] w-[34rem] rounded-full bg-teal/15 blur-3xl"
           aria-hidden
         />
 
@@ -45,17 +45,17 @@ export default function MarketingPage() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-5 pb-16 pt-10 md:justify-center md:px-10 md:pb-24 lg:px-14">
           <div className="max-w-4xl">
-            <p className="hl-eyebrow animate-fade-up flex items-center gap-2 text-lavender">
-              <span className="inline-block h-2 w-2 rounded-[2px] bg-gold" aria-hidden />
+            <p className="hl-eyebrow animate-fade-up text-mint">
               DSIG Consulting · Guinée
             </p>
 
             <h1 className="hl-display animate-rise-in mt-7 text-[clamp(2.75rem,9vw,5.75rem)] text-white">
               HabitaLink{" "}
-              <span className="text-lavender">360</span>
+              <span className="text-mint">360</span>
             </h1>
 
             <div className="animate-fade-up-delay mt-7 max-w-xl md:mt-8">
+              <div className="hl-gold-rule mb-5" />
               <p className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-white md:text-[1.35rem]">
                 Le logement accessible. Le financement maîtrisé.
               </p>
@@ -86,15 +86,12 @@ export default function MarketingPage() {
             </div>
           </div>
 
-          <div className="animate-fade-up-late mt-14 flex max-w-3xl items-start gap-3 border-t border-white/10 pt-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/45 md:mt-16">
-            <span className="mt-0.5 inline-block h-8 w-[3px] shrink-0 rounded-sm bg-gold" aria-hidden />
-            <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
-              <span>L&apos;expertise numérique, au service du logement</span>
-              <span className="hidden h-3 w-px bg-white/15 md:block" />
-              <span>GNF · FR / EN</span>
-              <span className="hidden h-3 w-px bg-white/15 md:block" />
-              <span>Édité par DSIG</span>
-            </div>
+          <div className="animate-fade-up-late mt-14 flex max-w-3xl flex-col gap-2 border-t border-white/10 pt-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/45 md:mt-16 md:flex-row md:items-center md:gap-8">
+            <span>L&apos;expertise numérique, au service du logement</span>
+            <span className="hidden h-3 w-px bg-white/15 md:block" />
+            <span>GNF · FR / EN</span>
+            <span className="hidden h-3 w-px bg-white/15 md:block" />
+            <span>Conçu par DSIG Consulting</span>
           </div>
         </div>
       </section>

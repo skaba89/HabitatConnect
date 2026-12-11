@@ -66,19 +66,16 @@ export default function RegisterPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
       <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="pointer-events-none absolute inset-0 hl-filament opacity-45" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hl-wave opacity-70" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
         <div className="relative z-10">
           <HabitaLinkLogo inverted />
         </div>
         <div className="relative z-10 max-w-md">
-          <p className="hl-eyebrow flex items-center gap-2 text-lavender">
-            <span className="inline-block h-2 w-2 rounded-[2px] bg-gold" aria-hidden />
-            Portail citoyen
-          </p>
+          <p className="hl-eyebrow text-mint">Portail citoyen</p>
           <h2 className="hl-display mt-6 text-[clamp(2.4rem,4vw,3.75rem)] text-white">
             Déposez.
-            <span className="mt-1 block text-lavender">Suivez.</span>
+            <span className="mt-1 block text-mint">Suivez.</span>
           </h2>
           <div className="hl-gold-rule mt-8" />
           <p className="mt-6 text-sm leading-relaxed text-white/60">
@@ -176,7 +173,7 @@ export default function RegisterPage() {
 
             <Button
               type="submit"
-              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#29164c]"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#14352f]"
               disabled={loading}
             >
               {loading ? "Création…" : "Créer mon compte"}

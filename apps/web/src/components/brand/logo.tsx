@@ -11,30 +11,30 @@ export function HabitaLinkLogo({
 }) {
   return (
     <div className={cn("flex min-w-0 items-center gap-2.5 sm:gap-3", className)}>
-      <div
-        className={cn(
-          "relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] sm:h-10 sm:w-10",
-          inverted ? "bg-white/10 ring-1 ring-white/20" : "bg-brand-deep",
-        )}
+      {/* Mark libre — pas de cadre carré */}
+      <svg
+        viewBox="0 0 40 40"
+        className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+        fill="none"
         aria-hidden
       >
-        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none">
-          <path
-            d="M8 28V13l12-7 12 7v15"
-            stroke={inverted ? "#fff" : "#d1c6ff"}
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M15 28V19h10v9"
-            stroke={inverted ? "#d1c6ff" : "#fff"}
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          {/* Accent or DSIG — même langage que le « I » du mark */}
-          <path d="M18 12.5 L22 10 V15 L18 17.5 Z" fill="#e5ac32" />
-        </svg>
-      </div>
+        <path
+          d="M6 29V12.5L20 5l14 7.5V29"
+          stroke={inverted ? "#c8ebe0" : "#1f6b52"}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M14 29V18.5h12V29"
+          stroke={inverted ? "#ffffff" : "#0c1f1c"}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M17.5 12.2 L22.5 9.2 V14.2 L17.5 17.2 Z"
+          fill="#e5ac32"
+        />
+      </svg>
       {!compact && (
         <div className="min-w-0 leading-none">
           <div
@@ -44,7 +44,7 @@ export function HabitaLinkLogo({
             )}
           >
             HabitaLink{" "}
-            <span className={inverted ? "text-lavender" : "text-brand"}>360</span>
+            <span className={inverted ? "text-mint" : "text-brand"}>360</span>
           </div>
           <div
             className={cn(

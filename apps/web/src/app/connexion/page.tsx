@@ -54,10 +54,10 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
       <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="pointer-events-none absolute inset-0 hl-filament opacity-50" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hl-wave opacity-70" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
         <div
-          className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#d96a8f]/25 blur-3xl"
+          className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-teal/20 blur-3xl"
           aria-hidden
         />
 
@@ -66,18 +66,15 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 max-w-lg">
-          <p className="hl-eyebrow flex items-center gap-2 text-lavender">
-            <span className="inline-block h-2 w-2 rounded-[2px] bg-gold" aria-hidden />
-            Accès sécurisé
-          </p>
+          <p className="hl-eyebrow text-mint">Accès sécurisé</p>
           <h2 className="hl-display mt-6 text-[clamp(2.4rem,4vw,3.75rem)] text-white">
             Pilotez le cycle
-            <span className="mt-1 block text-lavender">du financement.</span>
+            <span className="mt-1 block text-mint">du financement.</span>
           </h2>
           <div className="hl-gold-rule mt-8" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
             Espaces citoyen, instruction, finance, banque et direction —
-            démonstration institutionnelle éditée par DSIG Consulting.
+            démonstration institutionnelle conçue par DSIG Consulting.
           </p>
         </div>
 
@@ -87,7 +84,7 @@ export default function LoginPage() {
       </aside>
 
       <div className="relative flex flex-col justify-center bg-[#fbfdff] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(209,198,255,0.35),transparent_70%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(200,235,224,0.45),transparent_70%)]" aria-hidden />
         <div className="relative mx-auto w-full max-w-md animate-fade-up">
           <Link href="/" className="mb-10 inline-block lg:hidden">
             <HabitaLinkLogo />
@@ -148,7 +145,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#29164c]"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#14352f]"
               disabled={loading}
             >
               {loading ? "Connexion…" : "Se connecter"}
