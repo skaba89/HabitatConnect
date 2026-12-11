@@ -136,7 +136,7 @@ export default function InstructionWorkspacePage() {
   }
 
   return (
-    <AppShell>
+    <AppShell title="Instruction collaborative">
       <SectionReveal>
         <PageHeader
           eyebrow="V71–V74"
@@ -165,7 +165,9 @@ export default function InstructionWorkspacePage() {
       </SectionPanel>
 
       {loading ? <LoadingState className="mt-8" label="Chargement du dossier…" /> : null}
-      {error ? <ErrorState className="mt-8" message={error} /> : null}
+      {error ? (
+        <ErrorState className="mt-8" title="Impossible d’ouvrir le dossier" description={error} />
+      ) : null}
       {!loading && !error && !dossier ? (
         <EmptyState
           className="mt-8"
