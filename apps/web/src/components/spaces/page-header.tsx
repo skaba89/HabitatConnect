@@ -24,7 +24,7 @@ export function PageHeader({
         {eyebrow ? (
           <p className="hl-eyebrow text-brand">{eyebrow}</p>
         ) : null}
-        <h2 className="font-heading text-2xl font-medium tracking-tight text-brand-deep md:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-[-0.045em] text-brand-deep md:text-3xl">
           {title}
         </h2>
         {description ? (

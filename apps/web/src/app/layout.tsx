@@ -1,20 +1,12 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const fontVars = {
+  "--font-sans": '"DSIG Open Sans"',
+  "--font-heading": '"DSIG Open Sans"',
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: {
@@ -29,10 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="fr"
-      className={`${outfit.variable} ${cormorant.variable} h-full antialiased`}
-    >
+    <html lang="fr" className="h-full antialiased" style={fontVars}>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Toaster position="top-right" />

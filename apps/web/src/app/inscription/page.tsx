@@ -65,36 +65,39 @@ export default function RegisterPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
-      <aside className="relative hidden overflow-hidden hl-auth-panel text-[#f7f5f0] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="pointer-events-none absolute inset-0 hl-filament opacity-50" aria-hidden />
+      <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+        <div className="pointer-events-none absolute inset-0 hl-filament opacity-45" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
         <div className="relative z-10">
           <HabitaLinkLogo inverted />
         </div>
         <div className="relative z-10 max-w-md">
-          <p className="hl-eyebrow text-gold/85">Portail citoyen</p>
-          <h2 className="hl-display mt-6 text-5xl text-[#f7f5f0] xl:text-6xl">
+          <p className="hl-eyebrow flex items-center gap-2 text-lavender">
+            <span className="inline-block h-2 w-2 rounded-[2px] bg-gold" aria-hidden />
+            Portail citoyen
+          </p>
+          <h2 className="hl-display mt-6 text-[clamp(2.4rem,4vw,3.75rem)] text-white">
             Déposez.
-            <span className="mt-2 block text-gold">Suivez.</span>
+            <span className="mt-1 block text-lavender">Suivez.</span>
           </h2>
-          <div className="hl-gold-rule mt-8 w-20" />
-          <p className="mt-6 text-sm leading-relaxed text-[#f7f5f0]/55">
+          <div className="hl-gold-rule mt-8" />
+          <p className="mt-6 text-sm leading-relaxed text-white/60">
             Espace personnel, pièces justificatives, simulation et suivi — dans
             un environnement de démonstration contrôlé.
           </p>
         </div>
-        <p className="relative z-10 text-[0.65rem] uppercase tracking-[0.2em] text-[#f7f5f0]/35">
+        <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/35">
           HabitaLink 360 · DSIG Consulting
         </p>
       </aside>
 
-      <div className="relative flex flex-col justify-center bg-[#f7f5f0] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
+      <div className="relative flex flex-col justify-center bg-[#fbfdff] px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
         <div className="relative mx-auto w-full max-w-md animate-fade-up">
           <Link href="/" className="mb-10 inline-block lg:hidden">
             <HabitaLinkLogo />
           </Link>
           <p className="hl-eyebrow text-brand">Nouveau dossier</p>
-          <h1 className="font-heading mt-4 text-4xl font-medium tracking-tight text-brand-deep md:text-5xl">
+          <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.05em] text-brand-deep md:text-5xl">
             Inscription
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -103,7 +106,7 @@ export default function RegisterPage() {
 
           <form onSubmit={onSubmit} className="mt-10 space-y-4" noValidate>
             <div className="space-y-2">
-              <Label htmlFor="fullName" className="text-[0.7rem] uppercase tracking-[0.14em]">
+              <Label htmlFor="fullName" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
                 Nom complet
               </Label>
               <Input
@@ -113,12 +116,12 @@ export default function RegisterPage() {
                   setFullName(e.target.value);
                   setFieldError(null);
                 }}
-                className="h-11 rounded-sm border-border/80 bg-white/80"
+                className="h-11 rounded-xl border-border/90 bg-white"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone" className="text-[0.7rem] uppercase tracking-[0.14em]">
+              <Label htmlFor="phone" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
                 Téléphone
               </Label>
               <Input
@@ -128,12 +131,12 @@ export default function RegisterPage() {
                   setPhone(e.target.value);
                   setFieldError(null);
                 }}
-                className="h-11 rounded-sm border-border/80 bg-white/80"
+                className="h-11 rounded-xl border-border/90 bg-white"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-[0.7rem] uppercase tracking-[0.14em]">
+              <Label htmlFor="email" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
                 E-mail (optionnel)
               </Label>
               <Input
@@ -141,11 +144,11 @@ export default function RegisterPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 rounded-sm border-border/80 bg-white/80"
+                className="h-11 rounded-xl border-border/90 bg-white"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-[0.7rem] uppercase tracking-[0.14em]">
+              <Label htmlFor="password" className="text-[0.7rem] font-bold uppercase tracking-[0.14em]">
                 Mot de passe
               </Label>
               <Input
@@ -157,14 +160,14 @@ export default function RegisterPage() {
                   setFieldError(null);
                 }}
                 autoComplete="new-password"
-                className="h-11 rounded-sm border-border/80 bg-white/80"
+                className="h-11 rounded-xl border-border/90 bg-white"
                 required
               />
             </div>
 
             {fieldError ? (
               <p
-                className="rounded-sm border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                className="rounded-xl border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
                 role="alert"
               >
                 {fieldError}
@@ -173,7 +176,7 @@ export default function RegisterPage() {
 
             <Button
               type="submit"
-              className="h-11 w-full rounded-full bg-brand-deep text-[#f7f5f0] hover:bg-brand"
+              className="h-11 w-full rounded-xl bg-brand-deep font-bold text-white hover:bg-[#29164c]"
               disabled={loading}
             >
               {loading ? "Création…" : "Créer mon compte"}
@@ -184,19 +187,19 @@ export default function RegisterPage() {
             Déjà inscrit ?{" "}
             <Link
               href="/connexion"
-              className="font-medium text-brand underline-offset-4 hover:underline"
+              className="font-bold text-brand underline-offset-4 hover:underline"
             >
               Se connecter
             </Link>
           </p>
 
           <div className="mt-10 border-t border-border/70 pt-6 text-xs leading-relaxed text-muted-foreground">
-            <p className="font-medium uppercase tracking-[0.16em] text-foreground/70">
+            <p className="font-bold uppercase tracking-[0.14em] text-foreground/70">
               Compte de démo existant
             </p>
             <p className="mt-2">
               Domaine{" "}
-              <code className="rounded-sm bg-secondary px-1.5 py-0.5 text-[11px] text-foreground">
+              <code className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] text-foreground">
                 *@demo.habitalink.local
               </code>
               . Identifiants fournis hors interface.

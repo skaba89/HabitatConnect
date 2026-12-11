@@ -252,7 +252,7 @@ export function AppShell({
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.22em] text-sidebar-foreground/40">
               Espace actif
             </p>
-            <p className="font-heading mt-1 text-lg font-medium tracking-tight text-sidebar-primary">
+            <p className="mt-1 text-base font-extrabold tracking-[-0.03em] text-sidebar-primary">
               {spaceLabel(session.space)}
             </p>
           </div>
@@ -264,7 +264,7 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#fffcf7]/90 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#fbfdff]/90 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
@@ -290,10 +290,10 @@ export function AppShell({
               </SheetContent>
             </Sheet>
             <div className="min-w-0">
-              <h1 className="font-heading truncate text-xl font-medium tracking-tight md:text-2xl">
+              <h1 className="truncate text-xl font-extrabold tracking-[-0.04em] md:text-2xl">
                 {title}
               </h1>
-              <p className="mt-0.5 truncate text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="mt-0.5 truncate text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {session.full_name}
                 <span className="mx-2 text-border">·</span>
                 <span className="text-brand">{spaceLabel(session.space)}</span>
