@@ -264,7 +264,7 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#fbfdff]/90 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#f5f7f4]/92 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
