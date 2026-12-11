@@ -67,7 +67,6 @@ export default function RegisterPage() {
     <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
       <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="pointer-events-none absolute inset-0 hl-wave opacity-70" aria-hidden />
-        <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
         <div className="relative z-10">
           <HabitaLinkLogo inverted />
         </div>

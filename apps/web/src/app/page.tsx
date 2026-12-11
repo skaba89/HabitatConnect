@@ -11,7 +11,6 @@ export default function MarketingPage() {
         {/* Atmosphère organique uniquement — aucun motif en grille */}
         <div className="pointer-events-none absolute inset-0 hl-horizon" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-wave" aria-hidden />
-        <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
 
         <div
           className="pointer-events-none absolute -left-28 top-[28%] h-[26rem] w-[26rem] rounded-full bg-brand/35 blur-3xl animate-soft-drift"

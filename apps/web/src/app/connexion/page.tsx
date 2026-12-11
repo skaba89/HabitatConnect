@@ -55,7 +55,6 @@ export default function LoginPage() {
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
       <aside className="relative hidden overflow-hidden hl-auth-panel text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="pointer-events-none absolute inset-0 hl-wave opacity-70" aria-hidden />
-        <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
         <div
           className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-teal/20 blur-3xl"
           aria-hidden
