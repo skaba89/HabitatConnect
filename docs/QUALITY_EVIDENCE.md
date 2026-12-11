@@ -15,7 +15,9 @@
 | **axe-core a11y** | landing + `/connexion` — 0 violation serious/critical WCAG 2.1 A/AA | 2026-12-11 (Europe/Paris) |
 | CI job `api` | lint → ensure `habitalink_app` → pytest → **pytest `-m rls_role`** | 2026-12-11 |
 | CI job `e2e` | build Next.js → `next start` `:3471` → Playwright Chromium | 2026-12-11 |
-| Score maturité | **56/100** (docs/MATURITY_SCORE.md) | 2026-12-11 |
+| **Perf budgets** (`perf`) | TTFB ≤ 2000 ms · FCP ≤ 4000 ms (médiane, warm-up + 3 samples) landing + `/connexion` | 2026-12-11 (Europe/Paris) |
+| CI job `perf` | build Next.js → `next start` `:3473` → Playwright Performance API | 2026-12-11 |
+| Score maturité | **58/100** (docs/MATURITY_SCORE.md) | 2026-12-11 |
 
 ## RLS sous rôle applicatif (leadership)
 
@@ -29,6 +31,17 @@ pytest -q -m rls_role
 ```
 
 DEV compose utilise encore `habitalink` (superuser → bypass RLS). La preuve d’enforcement est le step CI / marker `rls_role`, pas le runtime DEV par défaut. Détail : `docs/SECURITY_MODEL.md`.
+
+## Budgets performance — pourquoi ces seuils
+
+Mesure via **Performance API** (Navigation Timing TTFB + Paint Timing FCP), pas Lighthouse CI (trop flaky sur runners partagés).
+
+| Métrique | Budget | Justification |
+|----------|--------|---------------|
+| TTFB | 2000 ms | `next start` répond typiquement ≪ 500 ms en local ; ×4 de marge pour contention GHA, tout en échouant une régression multi-secondes (middleware / cold path). |
+| FCP | 4000 ms | First paint CSS/fonts souvent < 1,5 s local ; 4 s tolère le CPU steal CI sans masquer un bundle client / police bloquante. |
+
+Stratégie anti-flake : 1 navigation warm-up jetée + médiane de 3 samples, workers=1, retries=0.
 
 ## Comment rejouer les E2E
 
@@ -47,12 +60,25 @@ Login démo (API + seed requis) :
 PLAYWRIGHT_API_READY=1 npm run test:e2e:api
 ```
 
+## Comment rejouer les budgets perf
+
+```bash
+cd apps/web
+npm ci
+npx playwright install chromium
+npm run build
+npm run test:perf                 # port 3473, projet Playwright `perf`
+```
+
+Overrides optionnels : `PERF_BUDGET_TTFB_MS`, `PERF_BUDGET_FCP_MS`, `PERF_SAMPLES`.
+
 ## Périmètre CI vs local
 
-| Suite | Projet Playwright | CI job `e2e` | Besoin API |
-|-------|-------------------|--------------|------------|
-| Smoke landing / connexion | `web-smoke` | oui | non |
-| axe landing / connexion | `web-smoke` | oui | non |
+| Suite | Projet Playwright | CI job | Besoin API |
+|-------|-------------------|--------|------------|
+| Smoke landing / connexion | `web-smoke` | `e2e` | non |
+| axe landing / connexion | `web-smoke` | `e2e` | non |
+| Budgets TTFB/FCP | `perf` | `perf` (:3473) | non |
 | Login citoyen démo | `api-dependent` | **non** (services non branchés) | oui (seed) |
 
 | Suite API | Marker | CI job `api` | Rôle DB |
@@ -64,4 +90,4 @@ Aucun `test.skip` / test désactivé pour forcer le vert : le job CI n’invite 
 
 **Note a11y :** contraste des puces `<code>` démo sur `/connexion` corrigé (`text-foreground`) pour rendre le scan axe honnête. Les calques décoratifs `aria-hidden` sont neutralisés pendant le scan (échantillonnage couleur stable).
 
-**Non couvert dans cette tranche :** bascule runtime compose vers `habitalink_app`, UI carte SIG, Lighthouse CI, login E2E API-dependent en CI, déploiement PROD, partenariat AGUIFIL.
+**Non couvert dans cette tranche :** budgets perf hors landing/connexion (ex. carte SIG, espaces authentifiés), bascule runtime compose vers `habitalink_app`, Lighthouse CI (volontairement omis — trop flaky pour un gate), login E2E API-dependent en CI, LCP/CLS/INP, déploiement PROD, partenariat AGUIFIL.

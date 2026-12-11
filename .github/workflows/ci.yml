@@ -116,3 +116,40 @@ jobs:
           name: playwright-report
           path: apps/web/playwright-report
           retention-days: 7
+
+  # Performance budgets via Performance API (TTFB/FCP median).
+  # Port 3473 — avoids e2e :3471 and common 3000/5173/8080 collisions.
+  # Lighthouse CI intentionally omitted (flake-prone on shared runners).
+  perf:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build Next.js
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8765
+      - name: Performance budgets (TTFB/FCP)
+        run: npm run test:perf
+        env:
+          CI: "true"
+          PLAYWRIGHT_PROJECT: "perf"
+          PLAYWRIGHT_PORT: "3473"
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3473
+      - name: Upload Playwright perf report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-perf-report
+          path: apps/web/playwright-report
+          retention-days: 7
