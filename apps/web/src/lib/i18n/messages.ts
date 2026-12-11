@@ -23,6 +23,10 @@ export const messages = {
       ctaCitizen: "Portail citoyen",
       ctaInstitution: "Espace institutionnel",
       note: "Environnement de démonstration privée · données synthétiques",
+      photoAlt:
+        "Résidence moderne à Ratoma, Conakry — immeuble contemporain avec balcons et palmiers",
+      photoCredit:
+        "Photo : Mariadore Résidence, Conakry · Aboubacarkhoraa · CC BY-SA 4.0",
     },
     modules: {
       eyebrow: "Solutions disponibles",
@@ -189,6 +193,10 @@ export const messages = {
       ctaCitizen: "Citizen portal",
       ctaInstitution: "Institutional space",
       note: "Private demonstration environment · synthetic data",
+      photoAlt:
+        "Modern residence in Ratoma, Conakry — contemporary building with balconies and palm trees",
+      photoCredit:
+        "Photo: Mariadore Résidence, Conakry · Aboubacarkhoraa · CC BY-SA 4.0",
     },
     modules: {
       eyebrow: "Available solutions",

@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useLocale } from "@/lib/i18n/locale-context";
 
-import { HousingIllustration } from "./housing-illustration";
+import { HousingHeroPhoto } from "./housing-hero-photo";
 import { SiteHeader } from "./site-header";
 
 const audienceIcons = [Users, Landmark, Building2, ShieldCheck];
@@ -52,13 +52,18 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main">
-      {/* UX01–03 Hero */}
-      <div className="relative isolate overflow-hidden hl-hero-plane text-white">
+      {/* UX01–03 Hero — photo réelle Conakry (Mariadore Résidence) */}
+      <div className="relative isolate min-h-[min(100vh,52rem)] overflow-hidden text-white">
+        <HousingHeroPhoto
+          alt={t.hero.photoAlt}
+          credit={t.hero.photoCredit}
+          creditHref="https://commons.wikimedia.org/wiki/File:Mariadore_R%C3%A9sidence.jpg"
+        />
         <section
-          className="relative hl-section grid min-h-[min(100vh,52rem)] items-end gap-10 pb-14 pt-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:pb-20 lg:gap-16"
+          className="relative z-10 hl-section flex min-h-[min(100svh,52rem)] items-center pb-16 pt-24 md:pb-24 md:pt-16"
           aria-labelledby="hero-title"
         >
-          <div className="relative z-10 max-w-2xl pb-4">
+          <div className="max-w-2xl pb-6">
             <p className="hl-eyebrow animate-fade-up text-mint">{t.hero.eyebrow}</p>
             <h1
               id="hero-title"
@@ -71,7 +76,7 @@ export function LandingPage() {
             <p className="animate-fade-up-late mt-6 text-xl font-semibold tracking-tight text-white md:text-2xl">
               {t.hero.title}
             </p>
-            <p className="animate-fade-up-late mt-4 max-w-lg text-[0.95rem] leading-relaxed text-white/70 md:text-base">
+            <p className="animate-fade-up-late mt-4 max-w-lg text-[0.95rem] leading-relaxed text-white/75 md:text-base">
               {t.hero.lead}
             </p>
             <div className="animate-fade-up-late mt-9 flex flex-wrap gap-3">
@@ -96,10 +101,6 @@ export function LandingPage() {
             <p className="mt-8 text-xs font-semibold uppercase tracking-[0.12em] text-white/45">
               {t.hero.note}
             </p>
-          </div>
-
-          <div className="relative z-10 hidden md:block" aria-hidden={false}>
-            <HousingIllustration className="mx-auto h-auto w-full max-w-xl opacity-95" />
           </div>
         </section>
       </div>
