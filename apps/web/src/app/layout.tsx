@@ -6,11 +6,13 @@ import "./globals.css";
 const manrope = Manrope({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · HabitaLink 360",
   },
   description:
-    "Plateforme souveraine de financement du logement et de gestion immobilière institutionnelle — DSIG Consulting.",
+    "Plateforme souveraine de financement du logement et de gestion immobilière institutionnelle — éditée par DSIG Consulting.",
   applicationName: "HabitaLink 360",
   manifest: "/manifest.webmanifest",
 };
@@ -32,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         {children}
-        <Toaster />
+        <Toaster richColors closeButton position="top-right" />
       </body>
     </html>
   );

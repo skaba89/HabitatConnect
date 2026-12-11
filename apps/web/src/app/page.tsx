@@ -1,81 +1,91 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Landmark, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { HabitaLinkLogo } from "@/components/brand/logo";
+import { AmbientGlow } from "@/components/motion/ambient-glow";
+import { FadeUp } from "@/components/motion/fade-up";
 import { Button } from "@/components/ui/button";
 
 export default function MarketingPage() {
   return (
-    <div className="min-h-screen">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 md:px-6">
-        <HabitaLinkLogo />
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" render={<Link href="/connexion" />}>
-            Connexion
-          </Button>
-          <Button render={<Link href="/inscription" />}>Créer un compte</Button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-brand-deep text-white">
+      <section className="relative isolate flex min-h-screen flex-col overflow-hidden hl-atmosphere">
+        <div className="pointer-events-none absolute inset-0 hl-grid-fade" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
+        <AmbientGlow className="-left-16 top-24 h-64 w-64" tone="brand" />
+        <AmbientGlow className="right-0 top-10 h-72 w-72" tone="gold" />
+        <AmbientGlow
+          className="bottom-10 left-1/3 h-56 w-80 opacity-60"
+          tone="brand"
+        />
 
-      <section className="relative mx-auto grid min-h-[calc(100vh-5.5rem)] w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-6 md:grid-cols-[1.1fr_0.9fr] md:px-6">
-        <div className="animate-fade-up">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-brand">
-            DSIG Consulting · HabitaLink 360
-          </p>
-          <h1 className="font-heading text-4xl font-semibold tracking-tight text-brand-deep md:text-6xl">
-            HabitaLink{" "}
-            <span className="bg-[linear-gradient(120deg,#24775A,#D8BB79)] bg-clip-text text-transparent">
-              360
-            </span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted-foreground md:text-xl">
-            Le logement accessible. Le financement maîtrisé. Une plateforme
-            institutionnelle pour piloter le cycle de vie du financement du
-            logement — de la demande citoyenne à la gestion du patrimoine.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" render={<Link href="/inscription" />}>
-              Accéder au portail citoyen
-              <ArrowRight className="ml-1 h-4 w-4" />
+        <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 md:px-6">
+          <HabitaLinkLogo inverted />
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              className="text-white/85 hover:bg-white/10 hover:text-white"
+              render={<Link href="/connexion" />}
+            >
+              Connexion
             </Button>
-            <Button size="lg" variant="outline" render={<Link href="/connexion" />}>
-              Espace institutionnel
+            <Button
+              className="bg-gold text-brand-deep hover:bg-gold/90"
+              render={<Link href="/inscription" />}
+            >
+              Créer un compte
             </Button>
           </div>
-          <p className="mt-6 max-w-lg text-xs leading-relaxed text-muted-foreground">
-            Édition commerciale DSIG. Les interfaces métier sont destinées à un
-            environnement de recette privé. Aucune affiliation officielle
-            AGUIFIL n&apos;est revendiquée sans convention.
-          </p>
-        </div>
+        </header>
 
-        <div className="animate-fade-up-delay relative overflow-hidden rounded-[2rem] border border-white/40 bg-[linear-gradient(160deg,#102B29_0%,#1a4a40_45%,#24775A_100%)] p-8 text-white shadow-2xl shadow-brand-deep/20">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/30 blur-3xl animate-soft-pulse" />
-          <div className="absolute bottom-0 left-0 h-32 w-full bg-[radial-gradient(circle_at_20%_80%,rgba(216,187,121,0.35),transparent_55%)]" />
-          <div className="relative space-y-6">
-            <p className="text-sm uppercase tracking-[0.2em] text-gold">
-              Cycle institutionnel
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-20 pt-10 md:px-6 md:pb-24">
+          <FadeUp className="max-w-3xl">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.22em] text-gold/90 md:text-sm">
+              DSIG Consulting · édition commerciale
             </p>
-            <ul className="space-y-4 text-sm/relaxed text-white/90">
-              <li className="flex gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                Inscription, KYC et instruction administrative traçable.
-              </li>
-              <li className="flex gap-3">
-                <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                Simulation financière, partenaires bancaires et fonds de
-                garantie.
-              </li>
-              <li className="flex gap-3">
-                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                Programmes immobiliers, foncier, attribution et patrimoine.
-              </li>
-            </ul>
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-4 text-xs text-white/75">
-              Marché initial : République de Guinée · GNF · FR/EN · architecture
-              souveraine compatible VPS DSIG.
+            <h1 className="font-heading text-5xl font-semibold tracking-tight text-white md:text-7xl">
+              HabitaLink{" "}
+              <span className="bg-[linear-gradient(120deg,#F5E6C0_0%,#D8BB79_55%,#B8944F_100%)] bg-clip-text text-transparent">
+                360
+              </span>
+            </h1>
+            <p className="mt-5 max-w-xl font-heading text-xl font-medium tracking-tight text-white/92 md:text-2xl">
+              Le logement accessible. Le financement maîtrisé.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+              Plateforme institutionnelle pour piloter le cycle de vie du
+              financement du logement — de la demande citoyenne à la gestion du
+              patrimoine.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button
+                size="lg"
+                className="bg-white text-brand-deep hover:bg-white/90"
+                render={<Link href="/inscription" />}
+              >
+                Accéder au portail citoyen
+                <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                render={<Link href="/connexion" />}
+              >
+                Espace institutionnel
+              </Button>
             </div>
-          </div>
+          </FadeUp>
+
+          <FadeUp
+            delay="short"
+            className="mt-16 max-w-2xl border-t border-white/15 pt-6 text-sm leading-relaxed text-white/55"
+          >
+            Marché initial : République de Guinée · GNF · FR/EN · architecture
+            souveraine compatible VPS DSIG. Environnement de démonstration —
+            aucune affiliation institutionnelle n&apos;est revendiquée sans
+            convention.
+          </FadeUp>
         </div>
       </section>
     </div>
