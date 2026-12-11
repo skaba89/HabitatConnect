@@ -156,11 +156,11 @@ export default function LoginPage() {
             <p className="font-medium text-foreground/80">Accès démonstration</p>
             <p className="mt-1.5">
               Domaine{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
+              <code className="rounded bg-secondary px-1 py-0.5 text-[11px] text-foreground">
                 *@demo.habitalink.local
               </code>{" "}
               · mot de passe{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
+              <code className="rounded bg-secondary px-1 py-0.5 text-[11px] text-foreground">
                 HabitaLink!2026
               </code>
             </p>
