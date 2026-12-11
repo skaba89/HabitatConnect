@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bell,
   Building2,
@@ -11,6 +11,7 @@ import {
   Landmark,
   LayoutDashboard,
   LogOut,
+  Map,
   Menu,
   Calculator,
   MessageSquareWarning,
@@ -20,8 +21,9 @@ import {
 } from "lucide-react";
 
 import { HabitaLinkLogo } from "@/components/brand/logo";
+import { LoadingState } from "@/components/ux/loading-state";
 import { Button } from "@/components/ui/button";
-import { clearSession, loadSession, spaceHome } from "@/lib/auth-store";
+import { clearSession, loadSession, spaceHome, spaceLabel } from "@/lib/auth-store";
 import type { TokenResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
@@ -32,7 +34,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+};
 
 const NAV_BY_SPACE: Record<string, NavItem[]> = {
   citizen: [
@@ -68,7 +74,30 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
     { href: "/direction", label: "Cockpit", icon: LayoutDashboard },
     { href: "/direction/audit", label: "Journal d'audit", icon: Building2 },
   ],
+  promoter: [
+    { href: "/promoteur", label: "Programmes", icon: Building2 },
+  ],
+  promoteur: [
+    { href: "/promoteur", label: "Programmes", icon: Building2 },
+  ],
+  land_officer: [
+    { href: "/foncier", label: "Foncier", icon: Map },
+  ],
+  foncier: [
+    { href: "/foncier", label: "Foncier", icon: Map },
+  ],
+  asset_manager: [
+    { href: "/patrimoine", label: "Patrimoine", icon: Landmark },
+  ],
+  patrimoine: [
+    { href: "/patrimoine", label: "Patrimoine", icon: Landmark },
+  ],
 };
+
+function isNavActive(pathname: string, href: string, home: string) {
+  if (href === home) return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function AppShell({
   children,
@@ -80,6 +109,7 @@ export function AppShell({
   const pathname = usePathname();
   const router = useRouter();
   const [session] = useState<TokenResponse | null>(() => loadSession());
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (!session) {
@@ -87,17 +117,25 @@ export function AppShell({
     }
   }, [router, session]);
 
+  const home = session ? spaceHome(session.space) : "/citoyen";
+
+  const items = useMemo(() => {
+    if (!session) return [];
+    return (
+      NAV_BY_SPACE[session.space] ||
+      NAV_BY_SPACE[session.space === "superadmin" ? "admin" : "citizen"]
+    );
+  }, [session]);
+
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-muted-foreground">
-        Chargement de la session…
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <div className="w-full max-w-sm">
+          <LoadingState label="Chargement de la session…" rows={4} />
+        </div>
       </div>
     );
   }
-
-  const items =
-    NAV_BY_SPACE[session.space] ||
-    NAV_BY_SPACE[session.space === "superadmin" ? "admin" : "citizen"];
 
   function logout() {
     clearSession();
@@ -105,23 +143,30 @@ export function AppShell({
   }
 
   const Nav = (
-    <nav className="flex flex-col gap-1 p-3">
+    <nav className="flex flex-col gap-0.5 p-3" aria-label="Navigation principale">
       {items.map((item) => {
         const Icon = item.icon;
-        const active = pathname === item.href;
+        const active = isNavActive(pathname, item.href, home);
         return (
           <Link
             key={item.href}
             href={item.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+              "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70",
               active
-                ? "bg-sidebar-accent text-sidebar-primary"
-                : "text-sidebar-foreground/85 hover:bg-sidebar-accent/70",
+                ? "bg-sidebar-accent text-sidebar-primary shadow-[inset_3px_0_0_0_var(--sidebar-primary)]"
+                : "text-sidebar-foreground/80 hover:bg-sidebar-accent/55 hover:text-sidebar-foreground",
             )}
           >
-            <Icon className="h-4 w-4" />
-            {item.label}
+            <Icon
+              className={cn(
+                "h-4 w-4 shrink-0 transition-opacity",
+                active ? "opacity-100" : "opacity-75 group-hover:opacity-100",
+              )}
+            />
+            <span className="truncate">{item.label}</span>
           </Link>
         );
       })}
@@ -130,43 +175,74 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen">
-      <aside className="hidden w-64 shrink-0 bg-sidebar text-sidebar-foreground md:flex md:flex-col">
-        <div className="border-b border-sidebar-border p-4">
-          <Link href={spaceHome(session.space)}>
-            <HabitaLinkLogo className="[&_.text-brand-deep]:text-white [&_.text-muted-foreground]:text-white/70" />
+      <aside className="hl-sidebar-depth hidden w-[16.5rem] shrink-0 text-sidebar-foreground md:flex md:flex-col">
+        <div className="border-b border-sidebar-border/80 p-4">
+          <Link
+            href={home}
+            className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70"
+          >
+            <HabitaLinkLogo inverted />
           </Link>
         </div>
-        {Nav}
-        <div className="mt-auto border-t border-sidebar-border p-4 text-xs text-white/60">
-          Espace {session.space} — données synthétiques
+        <div className="px-3 pt-3">
+          <div className="rounded-lg border border-sidebar-border/70 bg-black/15 px-3 py-2">
+            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-sidebar-foreground/50">
+              Espace actif
+            </p>
+            <p className="mt-1 text-sm font-medium text-sidebar-primary">
+              {spaceLabel(session.space)}
+            </p>
+          </div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">{Nav}</div>
+        <div className="border-t border-sidebar-border/80 p-4 text-[11px] leading-relaxed text-white/50">
+          Données synthétiques · environnement de démonstration DSIG
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/70 bg-white/80 px-4 py-3 backdrop-blur dark:bg-card/80">
-          <div className="flex items-center gap-3">
-            <Sheet>
-              <SheetTrigger className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background md:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/70 bg-white/85 px-4 py-3 backdrop-blur-md dark:bg-card/80">
+          <div className="flex min-w-0 items-center gap-3">
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger
+                className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+                aria-label="Ouvrir le menu de navigation"
+              >
                 <Menu className="h-4 w-4" />
               </SheetTrigger>
-              <SheetContent side="left" className="bg-sidebar p-0 text-sidebar-foreground">
+              <SheetContent
+                side="left"
+                className="hl-sidebar-depth w-[18rem] max-w-[85vw] gap-0 border-sidebar-border p-0 text-sidebar-foreground"
+                aria-describedby={undefined}
+              >
                 <SheetHeader className="border-b border-sidebar-border p-4 text-left">
-                  <SheetTitle className="text-sidebar-foreground">Navigation</SheetTitle>
+                  <SheetTitle className="text-sidebar-foreground">
+                    <HabitaLinkLogo inverted compact={false} />
+                  </SheetTitle>
+                  <p className="mt-3 inline-flex w-fit items-center rounded-md border border-sidebar-border/80 bg-black/20 px-2.5 py-1 text-xs text-sidebar-primary">
+                    {spaceLabel(session.space)}
+                  </p>
                 </SheetHeader>
                 {Nav}
               </SheetContent>
             </Sheet>
-            <div>
-              <h1 className="font-heading text-lg font-semibold tracking-tight">{title}</h1>
-              <p className="text-xs text-muted-foreground">{session.full_name}</p>
+            <div className="min-w-0">
+              <h1 className="font-heading truncate text-lg font-semibold tracking-tight">
+                {title}
+              </h1>
+              <p className="truncate text-xs text-muted-foreground">
+                {session.full_name}
+                <span className="mx-1.5 text-border">·</span>
+                <span className="text-brand">{spaceLabel(session.space)}</span>
+              </p>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={logout}>
+          <Button variant="ghost" size="sm" onClick={logout} className="shrink-0">
             <LogOut className="mr-2 h-4 w-4" />
-            Déconnexion
+            <span className="hidden sm:inline">Déconnexion</span>
           </Button>
         </header>
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <main className="animate-fade-up flex-1 p-4 md:p-7 lg:p-8">{children}</main>
       </div>
     </div>
   );
