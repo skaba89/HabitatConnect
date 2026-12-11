@@ -33,6 +33,8 @@ export function spaceHome(space: string): string {
       return "/instructeur";
     case "finance_officer":
       return "/finance";
+    case "bank_partner":
+      return "/banque";
     case "director":
     case "admin":
     case "superadmin":

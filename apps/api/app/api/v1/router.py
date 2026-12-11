@@ -9,6 +9,7 @@ from app.api.v1.routes import (
     documents,
     eligibility,
     finance,
+    lending,
     notifications,
 )
 
@@ -17,6 +18,7 @@ api_router.include_router(auth.router)
 api_router.include_router(citizens.router)
 api_router.include_router(applications.router)
 api_router.include_router(finance.router)
+api_router.include_router(lending.router)
 api_router.include_router(documents.router)
 api_router.include_router(eligibility.router)
 api_router.include_router(notifications.router)
