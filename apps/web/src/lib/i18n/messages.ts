@@ -24,9 +24,9 @@ export const messages = {
       ctaInstitution: "Espace institutionnel",
       note: "Environnement de démonstration privée · données synthétiques",
       photoAlt:
-        "Résidence moderne à Ratoma, Conakry — immeuble contemporain avec balcons et palmiers",
+        "Tours résidentielles modernes à Conakry — façades claires, balcons vitrés et jardins tropicaux",
       photoCredit:
-        "Photo : Mariadore Résidence, Conakry · Aboubacarkhoraa · CC BY-SA 4.0",
+        "Visuel habitat contemporain · Kipé / Conakry (style Plaza Center)",
     },
     modules: {
       eyebrow: "Solutions disponibles",
@@ -194,9 +194,9 @@ export const messages = {
       ctaInstitution: "Institutional space",
       note: "Private demonstration environment · synthetic data",
       photoAlt:
-        "Modern residence in Ratoma, Conakry — contemporary building with balconies and palm trees",
+        "Modern residential towers in Conakry — light façades, glass balconies and tropical gardens",
       photoCredit:
-        "Photo: Mariadore Résidence, Conakry · Aboubacarkhoraa · CC BY-SA 4.0",
+        "Contemporary housing visual · Kipé / Conakry (Plaza Center style)",
     },
     modules: {
       eyebrow: "Available solutions",

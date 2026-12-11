@@ -3,10 +3,10 @@ import Image from "next/image";
 type HousingHeroPhotoProps = {
   alt: string;
   credit: string;
-  creditHref: string;
+  creditHref?: string;
 };
 
-/** Photographie réelle — Mariadore Résidence, Ratoma / Conakry (CC BY-SA 4.0). */
+/** Visuel habitat contemporain type Kipé / Conakry (tours résidentielles modernes). */
 export function HousingHeroPhoto({
   alt,
   credit,
@@ -15,12 +15,12 @@ export function HousingHeroPhoto({
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden={false}>
       <Image
-        src="/images/guinea/mariadore-residence-hero.webp"
+        src="/images/guinea/plaza-center-towers-hero.webp"
         alt={alt}
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[52%_42%]"
+        className="object-cover object-[58%_42%]"
       />
       {/* Lisibilité du texte : voile DSIG à gauche, façade visible à droite / en mobile */}
       <div
@@ -32,14 +32,18 @@ export function HousingHeroPhoto({
         aria-hidden
       />
       <p className="pointer-events-auto absolute bottom-3 right-4 z-20 max-w-[min(100%,18rem)] text-right text-[0.65rem] leading-snug text-white/55 md:bottom-5 md:right-8">
-        <a
-          href={creditHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline-offset-2 hover:text-white/80 hover:underline"
-        >
-          {credit}
-        </a>
+        {creditHref ? (
+          <a
+            href={creditHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 hover:text-white/80 hover:underline"
+          >
+            {credit}
+          </a>
+        ) : (
+          <span>{credit}</span>
+        )}
       </p>
     </div>
   );

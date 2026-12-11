@@ -52,12 +52,11 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main">
-      {/* UX01–03 Hero — photo réelle Conakry (Mariadore Résidence) */}
+      {/* UX01–03 Hero — visuel tours résidentielles contemporaines (Kipé / Conakry) */}
       <div className="relative isolate min-h-[min(100vh,52rem)] overflow-hidden text-white">
         <HousingHeroPhoto
           alt={t.hero.photoAlt}
           credit={t.hero.photoCredit}
-          creditHref="https://commons.wikimedia.org/wiki/File:Mariadore_R%C3%A9sidence.jpg"
         />
         <section
           className="relative z-10 hl-section flex min-h-[min(100svh,52rem)] items-center pb-16 pt-24 md:pb-24 md:pt-16"
