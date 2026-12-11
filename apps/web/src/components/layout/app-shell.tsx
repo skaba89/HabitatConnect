@@ -4,12 +4,16 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  Bell,
   Building2,
   FileText,
+  FolderOpen,
   LayoutDashboard,
   LogOut,
   Menu,
   Calculator,
+  MessageSquareWarning,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 
@@ -32,11 +36,17 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
   citizen: [
     { href: "/citoyen", label: "Tableau de bord", icon: LayoutDashboard },
     { href: "/citoyen/demandes", label: "Mes demandes", icon: FileText },
+    { href: "/citoyen/documents", label: "Documents / KYC", icon: FolderOpen },
     { href: "/citoyen/simulation", label: "Simulation", icon: Calculator },
+    { href: "/citoyen/reclamations", label: "Réclamations", icon: MessageSquareWarning },
+    { href: "/citoyen/notifications", label: "Notifications", icon: Bell },
     { href: "/citoyen/profil", label: "Mon profil", icon: Users },
   ],
   instructor: [
     { href: "/instructeur", label: "File d'instruction", icon: FileText },
+    { href: "/instructeur/documents", label: "GED / KYC", icon: FolderOpen },
+    { href: "/instructeur/eligibilite", label: "Éligibilité", icon: ShieldCheck },
+    { href: "/instructeur/reclamations", label: "Réclamations", icon: MessageSquareWarning },
     { href: "/instructeur/citoyens", label: "Citoyens", icon: Users },
   ],
   finance_officer: [

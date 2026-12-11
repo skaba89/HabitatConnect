@@ -1,6 +1,10 @@
 from app.models.audit import AuditLog
 from app.models.citizen import CitizenProfile, Household, HousingApplication
+from app.models.claims import Claim
+from app.models.documents import Document
+from app.models.eligibility import EligibilityEvaluation, EligibilityRuleSet
 from app.models.finance import FinancingSimulation
+from app.models.notifications import Notification
 from app.models.org import Organization, Role, User, UserRole
 
 __all__ = [
@@ -13,4 +17,9 @@ __all__ = [
     "HousingApplication",
     "FinancingSimulation",
     "AuditLog",
+    "Document",
+    "EligibilityRuleSet",
+    "EligibilityEvaluation",
+    "Notification",
+    "Claim",
 ]
