@@ -47,3 +47,10 @@ Voir `docs/` — vision, contexte AGUIFIL, benchmark, architecture, score de mat
 
 - GitHub canonique : https://github.com/skaba89/HabitatConnect
 - Origin (agent) : `sekouna-kaba/habitat-connecter`
+
+
+## Politique DSIG
+
+- Produit : **SaaS institutionnel**, pas un MVP (`docs/policies/SAAS_PRODUCT_STANDARD.md`)
+- **Aucun déploiement production** avant maturité ≥ 90/100 (`docs/policies/NO_PRODUCTION_GATE.md`)
+- Compte banque démo : `banque@demo.habitalink.local` / `HabitaLink!2026`

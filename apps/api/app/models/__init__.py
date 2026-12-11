@@ -4,6 +4,17 @@ from app.models.claims import Claim
 from app.models.documents import Document
 from app.models.eligibility import EligibilityEvaluation, EligibilityRuleSet
 from app.models.finance import FinancingSimulation
+from app.models.lending import (
+    BankCaseTransfer,
+    BankPartner,
+    GuaranteeCommitment,
+    GuaranteeFund,
+    InstallmentSchedule,
+    LoanAgreement,
+    LoanApplication,
+    SubsidyAward,
+    SubsidyProgram,
+)
 from app.models.notifications import Notification
 from app.models.org import Organization, Role, User, UserRole
 
@@ -22,4 +33,13 @@ __all__ = [
     "EligibilityEvaluation",
     "Notification",
     "Claim",
+    "BankPartner",
+    "GuaranteeFund",
+    "SubsidyProgram",
+    "LoanApplication",
+    "LoanAgreement",
+    "InstallmentSchedule",
+    "GuaranteeCommitment",
+    "SubsidyAward",
+    "BankCaseTransfer",
 ]

@@ -10,7 +10,18 @@ from app.core.security import hash_password
 from app.db.session import Base, SessionLocal, engine
 from datetime import UTC, datetime
 
-from app.models import EligibilityRuleSet, Organization, Role, User, UserRole
+from decimal import Decimal
+
+from app.models import (
+    BankPartner,
+    EligibilityRuleSet,
+    GuaranteeFund,
+    Organization,
+    Role,
+    SubsidyProgram,
+    User,
+    UserRole,
+)
 
 
 DEFAULT_ROLES = [
@@ -78,6 +89,7 @@ def seed(db: Session | None = None) -> None:
         ("Finance Démo", "+224620000003", "finance@demo.habitalink.local", "finance_officer", "finance_officer"),
         ("Direction Démo", "+224620000004", "direction@demo.habitalink.local", "director", "director"),
         ("Admin Démo", "+224620000005", "admin@demo.habitalink.local", "admin", "admin"),
+        ("Banque Démo", "+224620000006", "banque@demo.habitalink.local", "bank_partner", "bank_partner"),
     ]
 
     for full_name, phone, email, space, role_code in demo_users:
@@ -168,6 +180,49 @@ def seed(db: Session | None = None) -> None:
             )
         )
 
+    if not db.query(BankPartner).filter(BankPartner.organization_id == org.id).first():
+        db.add_all(
+            [
+                BankPartner(
+                    organization_id=org.id,
+                    code="BCRG-DEMO",
+                    name="Banque partenaire démo (synthétique)",
+                    contact_email="banque@demo.habitalink.local",
+                ),
+                BankPartner(
+                    organization_id=org.id,
+                    code="UBA-DEMO",
+                    name="UBA Guinée (données synthétiques)",
+                    contact_email="uba.demo@habitalink.local",
+                ),
+            ]
+        )
+
+    if not db.query(GuaranteeFund).filter(GuaranteeFund.organization_id == org.id).first():
+        db.add(
+            GuaranteeFund(
+                organization_id=org.id,
+                code="FGF-LOGEMENT",
+                name="Fonds de garantie logement (démo)",
+                ceiling_gnf=Decimal("50000000000.00"),
+                committed_gnf=Decimal("0.00"),
+            )
+        )
+
+    if not db.query(SubsidyProgram).filter(SubsidyProgram.organization_id == org.id).first():
+        db.add(
+            SubsidyProgram(
+                organization_id=org.id,
+                code="AIDE-ACCESSION",
+                name="Aide à l'accession (démo)",
+                envelope_gnf=Decimal("10000000000.00"),
+                consumed_gnf=Decimal("0.00"),
+                criteria_json=json.dumps(
+                    {"note": "Critères hypothétiques — validation institutionnelle requise"}
+                ),
+            )
+        )
+
     db.commit()
     if owns_session:
         db.close()
@@ -176,3 +231,4 @@ def seed(db: Session | None = None) -> None:
 if __name__ == "__main__":
     seed()
     print("Seed OK — org AGUIFIL-DEMO, mot de passe démo: HabitaLink!2026")
+

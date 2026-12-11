@@ -8,6 +8,7 @@ import {
   Building2,
   FileText,
   FolderOpen,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -15,6 +16,7 @@ import {
   MessageSquareWarning,
   ShieldCheck,
   Users,
+  Wallet,
 } from "lucide-react";
 
 import { HabitaLinkLogo } from "@/components/brand/logo";
@@ -36,6 +38,7 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
   citizen: [
     { href: "/citoyen", label: "Tableau de bord", icon: LayoutDashboard },
     { href: "/citoyen/demandes", label: "Mes demandes", icon: FileText },
+    { href: "/citoyen/financement", label: "Financement", icon: Wallet },
     { href: "/citoyen/documents", label: "Documents / KYC", icon: FolderOpen },
     { href: "/citoyen/simulation", label: "Simulation", icon: Calculator },
     { href: "/citoyen/reclamations", label: "Réclamations", icon: MessageSquareWarning },
@@ -50,7 +53,12 @@ const NAV_BY_SPACE: Record<string, NavItem[]> = {
     { href: "/instructeur/citoyens", label: "Citoyens", icon: Users },
   ],
   finance_officer: [
-    { href: "/finance", label: "Simulations", icon: Calculator },
+    { href: "/finance", label: "Portefeuille prêts", icon: Wallet },
+    { href: "/finance/garanties", label: "Fonds de garantie", icon: ShieldCheck },
+    { href: "/finance/simulations", label: "Simulations", icon: Calculator },
+  ],
+  bank_partner: [
+    { href: "/banque", label: "Dossiers transmis", icon: Landmark },
   ],
   director: [
     { href: "/direction", label: "Cockpit", icon: LayoutDashboard },
