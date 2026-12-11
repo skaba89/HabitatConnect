@@ -4,6 +4,13 @@ from app.models.claims import Claim
 from app.models.documents import Document
 from app.models.eligibility import EligibilityEvaluation, EligibilityRuleSet
 from app.models.finance import FinancingSimulation
+from app.models.immobilier import (
+    HousingProgram,
+    HousingUnit,
+    LandParcel,
+    LandRegistryRecord,
+    UnitAttribution,
+)
 from app.models.lending import (
     BankCaseTransfer,
     BankPartner,
@@ -42,4 +49,9 @@ __all__ = [
     "GuaranteeCommitment",
     "SubsidyAward",
     "BankCaseTransfer",
+    "HousingProgram",
+    "LandParcel",
+    "HousingUnit",
+    "UnitAttribution",
+    "LandRegistryRecord",
 ]
