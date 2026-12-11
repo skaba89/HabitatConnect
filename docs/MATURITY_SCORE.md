@@ -1,21 +1,21 @@
 # Score de maturité (vérifié)
 
 **Date :** 2026-12-11 (Europe/Paris)  
-**Score global estimé : 48 / 100**
+**Score global estimé : 59 / 100**
 
 | Domaine | Points max | Score | Justification |
 |---------|------------|-------|---------------|
-| Couverture fonctionnelle | 25 | 16 | + programmes, parcelles, logements, attributions HITL, registre foncier |
-| Qualité données / finance | 15 | 9 | Decimal GNF sur prix logements + surfaces ; pas encore de valorisation comptable |
-| Sécurité | 15 | 6 | + RLS policies sur tables immobilier ; double contrôle attribution ; CI encore souvent superuser DEV |
-| Tests | 15 | 9 | pytest immobilier (CRUD isolation, HITL, Decimal) + suites antérieures ; E2E Playwright absent |
-| UX/UI a11y | 10 | 2 | Pas de UI carte SIG / promoteur livrée dans cette tranche API |
+| Couverture fonctionnelle | 25 | 19 | + paiements GNF, allocation échéances, DPD/arriérés, dossiers de recouvrement + actions humaines |
+| Qualité données / finance | 15 | 12 | Decimal HALF_UP partout ; waterfall intérêts→principal testé ; pas encore de grand livre comptable |
+| Sécurité | 15 | 7 | + RLS sur tables collections ; audit write-off / décisions sensibles ; CI encore souvent superuser DEV |
+| Tests | 15 | 12 | **28 passed** (math DPD/allocation + API isolation org + stubs) ; E2E Playwright absent |
+| UX/UI a11y | 10 | 2 | Pas d’UI recouvrement dans cette tranche API |
 | Performance | 5 | 0 | Non mesurée |
 | Infra DevSecOps | 5 | 1 | Compose/CI écrits ; Docker/CI forge encore partiels |
-| Interop / IA | 5 | 0 | Non démarré |
-| Documentation | 5 | 5 | Roadmap, data model, FR, evidence mis à jour pour V31–V40 |
+| Interop / IA | 5 | 1 | Contrats adaptateurs Mobile Money / virement (STUB, zero credentials live) |
+| Documentation | 5 | 5 | Roadmap, data model, FR, evidence mis à jour pour V41–V50 |
 
-**Limites :** pas d’UI SIG, pas d’E2E, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
+**Limites :** pas d’UI recouvrement, pas d’E2E, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
 
 ## Gate production
 

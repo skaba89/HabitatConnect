@@ -29,6 +29,10 @@ TENANT_TABLES = [
     "guarantee_commitments",
     "subsidy_awards",
     "bank_case_transfers",
+    "payment_recordings",
+    "payment_allocations",
+    "collection_cases",
+    "collection_actions",
 ]
 
 

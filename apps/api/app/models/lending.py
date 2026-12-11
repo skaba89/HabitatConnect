@@ -144,7 +144,14 @@ class InstallmentSchedule(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMi
     interest_component_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     payment_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     remaining_balance_gnf: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    paid_principal_gnf: Mapped[Decimal] = mapped_column(
+        Numeric(18, 2), nullable=False, default=Decimal("0.00")
+    )
+    paid_interest_gnf: Mapped[Decimal] = mapped_column(
+        Numeric(18, 2), nullable=False, default=Decimal("0.00")
+    )
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="planned")
+    # planned | partially_paid | paid | overdue
 
 
 class GuaranteeCommitment(Base, UUIDPrimaryKeyMixin, TimestampMixin, OrgScopedMixin):

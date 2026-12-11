@@ -22,11 +22,23 @@ Tables : `organizations`, `users`, `roles`, `user_roles`, `citizen_profiles`, `h
 | `unit_attributions` | Proposition d’attribution ; décision humaine approve/reject |
 | `land_registry_records` | Titre / mutation / survey / encumbrance |
 
+## Recouvrement / paiements (V41–V50)
+
+| Table | Rôle |
+|-------|------|
+| `payment_recordings` | Paiement reçu (GNF Decimal, canal, référence externe unique/org) |
+| `payment_allocations` | Ventilation vers principal / intérêts d’une échéance |
+| `collection_cases` | Dossier d’impayés (DPD, arriérés, statuts) |
+| `collection_actions` | Actions humaines journalisées (rappel tracé, pas de spam) |
+
+Échéancier enrichi : `installment_schedules.paid_principal_gnf` / `paid_interest_gnf`.
+
 Exigences respectées :
 - UUID PK (`gen_random_uuid`)
 - FK + uniques org-scopées
 - Montants / surfaces `Numeric` / Decimal (jamais float)
-- Devise GNF explicite sur programmes et logements
+- Devise GNF explicite sur programmes, logements et paiements
 - Timestamps timezone-aware
 - Policies RLS org (`*_org_isolation`) sur tables tenant
 - Migration Alembic `a7f3e91c2b44` (après `4b2c1a0d9e77`)
+- Migration Alembic `b8e4d2a1c903` (après `a7f3e91c2b44`) — collections
