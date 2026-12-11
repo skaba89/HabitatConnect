@@ -1,7 +1,7 @@
 # Score de maturité (vérifié)
 
 **Date :** 2026-12-11 (Europe/Paris)  
-**Score global estimé : 53 / 100** (+5 vs 48 — introduction E2E/a11y CI, plafond tranche +3–6)
+**Score global estimé : 54 / 100** (+1 interop stubs vs 53 — E2E/a11y CI déjà inclus)
 
 | Domaine | Points max | Score | Justification |
 |---------|------------|-------|---------------|
@@ -12,7 +12,7 @@
 | UX/UI a11y | 10 | **4** | **+ axe-core WCAG 2.1 A/AA (serious/critical) sur landing + connexion** ; pas de UI carte SIG |
 | Performance | 5 | 0 | Non mesurée (Lighthouse omis volontairement — fiabilité CI) |
 | Infra DevSecOps | 5 | **2** | Compose/CI + **job `e2e`** (build → `next start` :3471) ; Docker/forge encore partiels |
-| Interop / IA | 5 | 0 | Non démarré |
+| Interop / IA | 5 | 1 | Contrats + stubs registre (`/integrations`) — zero live, pas d'IA payante |
 | Documentation | 5 | 5 | Roadmap, data model, FR, evidence + rails E2E documentés |
 
 **Limites :** pas d’UI SIG, login E2E API-dependent hors CI (pas de stack Postgres+API dans le job `e2e`), pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
