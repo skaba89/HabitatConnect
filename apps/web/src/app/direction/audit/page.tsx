@@ -2,6 +2,7 @@
 
 import { startTransition, useCallback, useEffect, useMemo, useState } from "react";
 
+import { ExportCsvButton } from "@/components/bi";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   DataTableShell,
@@ -21,8 +22,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { apiFetch } from "@/lib/api";
 import { useSessionToken } from "@/hooks/use-session-token";
+import { apiFetch } from "@/lib/api";
+
+import { DirectionNav } from "../_components/direction-nav";
 
 type AuditRow = {
   id: string;
@@ -30,6 +33,7 @@ type AuditRow = {
   entity_type: string;
   entity_id: string | null;
   created_at: string;
+  actor_user_id?: string | null;
 };
 
 export default function AuditPage() {
@@ -69,7 +73,8 @@ export default function AuditPage() {
       (row) =>
         row.action.toLowerCase().includes(q) ||
         row.entity_type.toLowerCase().includes(q) ||
-        (row.entity_id || "").toLowerCase().includes(q),
+        (row.entity_id || "").toLowerCase().includes(q) ||
+        (row.actor_user_id || "").toLowerCase().includes(q),
     );
   }, [rows, query]);
 
@@ -77,11 +82,38 @@ export default function AuditPage() {
     <AppShell title="Journal d'audit">
       <SectionReveal>
         <PageHeader
-          eyebrow="Pilotage"
+          eyebrow="Pilotage · Audit"
           title="Journal d'audit"
           description="Traçabilité des actions sensibles — lecture seule pour la direction."
+          actions={
+            <ExportCsvButton
+              filename="habitalink-audit"
+              rows={filtered}
+              columns={[
+                {
+                  key: "created_at",
+                  header: "Date",
+                  value: (r) => new Date(r.created_at).toLocaleString("fr-FR"),
+                },
+                { key: "action", header: "Action", value: (r) => r.action },
+                { key: "entity_type", header: "Entité", value: (r) => r.entity_type },
+                {
+                  key: "entity_id",
+                  header: "Identifiant",
+                  value: (r) => r.entity_id || "",
+                },
+                {
+                  key: "actor",
+                  header: "Acteur",
+                  value: (r) => r.actor_user_id || "",
+                },
+              ]}
+            />
+          }
         />
       </SectionReveal>
+
+      <DirectionNav />
 
       <SectionReveal delayMs={50}>
         <SectionPanel>

@@ -248,4 +248,92 @@ export function formatArea(value: string | number | null | undefined) {
   return `${n.toLocaleString("fr-FR")} m²`;
 }
 
+/* ——— Analytics / cockpit direction (additive) ——— */
+
+export type AnalyticsBucket = {
+  key: string;
+  label: string;
+  count: number;
+};
+
+export type DirectionCockpit = {
+  generated_at: string;
+  org: {
+    users: number;
+    citizens: number;
+    applications: number;
+    submitted_applications: number;
+    audit_events: number;
+  };
+  portfolio: {
+    programs_total: number;
+    programs_active: number;
+    planned_units: number;
+    units_total: number;
+    units_by_status: AnalyticsBucket[];
+    available_units: number;
+    reserved_units: number;
+    attributed_units: number;
+    occupancy_pct: number | null;
+  };
+  instruction: {
+    submitted_total: number;
+    by_status: AnalyticsBucket[];
+    by_eligibility: AnalyticsBucket[];
+    aging: AnalyticsBucket[];
+    sla_over_15d: number;
+    median_age_days: number | null;
+    oldest_open_days: number | null;
+  };
+  attributions: {
+    total: number;
+    proposed: number;
+    approved: number;
+    rejected: number;
+    pending_decision: number;
+    by_status: AnalyticsBucket[];
+    avg_decision_days: number | null;
+  };
+  collections: {
+    available: boolean;
+    overdue_count: number | null;
+    overdue_amount_gnf: string | number | null;
+    message: string;
+  };
+};
+
+/** Soft collections summary — 404/501 → unavailable (recouvrement chantier séparé). */
+export type CollectionsSummary = {
+  overdue_count: number;
+  overdue_amount_gnf: number | string;
+  at_risk_count?: number;
+  currency?: string;
+};
+
+export function fetchDirectionCockpit(token: string) {
+  return apiFetchSoft<DirectionCockpit | null>(
+    "/api/v1/analytics/direction",
+    { token },
+    null,
+  );
+}
+
+export function fetchCollectionsSummary(token: string) {
+  return apiFetchSoft<CollectionsSummary | null>(
+    "/api/v1/collections/summary",
+    { token },
+    null,
+  );
+}
+
+export function formatPct(value: number | null | undefined) {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  return `${value.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+}
+
+export function formatDays(value: number | null | undefined) {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  return `${value.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} j`;
+}
+
 export { API_BASE };
