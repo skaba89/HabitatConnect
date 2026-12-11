@@ -1,96 +1,111 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { HabitaLinkLogo } from "@/components/brand/logo";
-import { AmbientGlow } from "@/components/motion/ambient-glow";
-import { FadeUp } from "@/components/motion/fade-up";
 import { Button } from "@/components/ui/button";
 
 export default function MarketingPage() {
   return (
-    <div className="min-h-screen bg-brand-deep text-white">
-      <section className="relative isolate flex min-h-screen flex-col overflow-hidden hl-atmosphere">
-        <div className="pointer-events-none absolute inset-0 hl-grid-fade" aria-hidden />
+    <div className="min-h-screen bg-ink text-[#f7f5f0]">
+      <section className="relative isolate flex min-h-screen flex-col overflow-hidden hl-hero-plane">
+        {/* Architectural plane — dominant full-bleed atmosphere */}
+        <div className="pointer-events-none absolute inset-0 hl-filament animate-filament" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 hl-horizon" aria-hidden />
         <div className="pointer-events-none absolute inset-0 hl-noise" aria-hidden />
-        <AmbientGlow className="-left-16 top-24 h-64 w-64" tone="brand" />
-        <AmbientGlow className="right-0 top-10 h-72 w-72" tone="gold" />
-        <AmbientGlow
-          className="bottom-10 left-1/3 h-56 w-80 opacity-60"
-          tone="brand"
-        />
 
-        <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 md:px-6">
+        {/* Filament accents */}
+        <div
+          className="pointer-events-none absolute left-[12%] top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-gold/35 to-transparent md:block animate-gold-breathe"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute bottom-[18%] left-0 hidden h-px w-full bg-gradient-to-r from-transparent via-gold/25 to-transparent lg:block"
+          aria-hidden
+        />
+        <svg
+          className="pointer-events-none absolute -right-8 bottom-0 h-[55vh] w-[55vw] opacity-[0.14] md:opacity-[0.18]"
+          viewBox="0 0 800 600"
+          fill="none"
+          aria-hidden
+        >
+          <path d="M40 520 L220 180 L400 520 Z" stroke="#C4A46A" strokeWidth="1.2" />
+          <path d="M220 180 L520 80 L700 420 L400 520 Z" stroke="#C4A46A" strokeWidth="1" />
+          <path d="M520 80 L760 160" stroke="#F7F5F0" strokeWidth="0.8" opacity="0.5" />
+          <circle cx="220" cy="180" r="3" fill="#C4A46A" />
+          <circle cx="520" cy="80" r="3" fill="#C4A46A" />
+        </svg>
+
+        <header className="relative z-10 mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 px-5 py-6 md:px-10 lg:px-14">
           <HabitaLinkLogo inverted className="min-w-0" />
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Button
               variant="ghost"
               nativeButton={false}
-              className="text-white/85 hover:bg-white/10 hover:text-white"
+              className="rounded-full px-4 text-[#f7f5f0]/80 hover:bg-white/5 hover:text-[#f7f5f0]"
               render={<Link href="/connexion" />}
             >
               Connexion
             </Button>
             <Button
               nativeButton={false}
-              className="bg-gold text-brand-deep hover:bg-gold/90"
+              className="rounded-full bg-gold px-5 text-ink hover:bg-gold-soft"
               render={<Link href="/inscription" />}
             >
-              <span className="sm:hidden">S&apos;inscrire</span>
-              <span className="hidden sm:inline">Créer un compte</span>
+              Ouvrir un compte
             </Button>
           </div>
         </header>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-20 pt-10 md:px-6 md:pb-24">
-          <FadeUp className="max-w-3xl">
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.22em] text-gold/90 md:text-sm">
-              DSIG Consulting · édition commerciale
+        <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-5 pb-16 pt-10 md:justify-center md:px-10 md:pb-24 lg:px-14">
+          <div className="max-w-5xl">
+            <p className="hl-eyebrow animate-fade-up text-gold/90">
+              DSIG Consulting · Guinée
             </p>
-            <h1 className="font-heading text-5xl font-semibold tracking-tight text-white md:text-7xl">
-              HabitaLink{" "}
-              <span className="bg-[linear-gradient(120deg,#F5E6C0_0%,#D8BB79_55%,#B8944F_100%)] bg-clip-text text-transparent">
-                360
-              </span>
+
+            <h1 className="hl-display animate-rise-in mt-8 text-[clamp(3.4rem,12vw,9.5rem)] text-[#f7f5f0]">
+              HabitaLink
+              <span className="mt-1 block text-gold md:mt-2">360</span>
             </h1>
-            <p className="mt-5 max-w-xl font-heading text-xl font-medium tracking-tight text-white/92 md:text-2xl">
-              Le logement accessible. Le financement maîtrisé.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-              Plateforme institutionnelle pour piloter le cycle de vie du
-              financement du logement — de la demande citoyenne à la gestion du
-              patrimoine.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+
+            <div className="animate-fade-up-delay mt-8 max-w-xl md:mt-10">
+              <div className="hl-gold-rule mb-6 w-24" />
+              <p className="font-heading text-2xl font-medium tracking-tight text-[#f7f5f0]/92 md:text-3xl">
+                Le logement accessible. Le financement maîtrisé.
+              </p>
+              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-[#f7f5f0]/55 md:text-base">
+                Plateforme institutionnelle pour le cycle de vie du financement
+                du logement — de la demande citoyenne au patrimoine.
+              </p>
+            </div>
+
+            <div className="animate-fade-up-late mt-10 flex flex-wrap items-center gap-3 md:mt-12">
               <Button
                 size="lg"
                 nativeButton={false}
-                className="bg-white text-brand-deep hover:bg-white/90"
+                className="hl-cta-primary h-12 px-7 text-[0.95rem]"
                 render={<Link href="/inscription" />}
               >
-                Accéder au portail citoyen
-                <ArrowRight className="ml-1 h-4 w-4" />
+                Portail citoyen
+                <ArrowUpRight className="ml-1.5 h-4 w-4" />
               </Button>
               <Button
                 size="lg"
-                variant="outline"
                 nativeButton={false}
-                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                className="hl-cta-ghost h-12 px-7 text-[0.95rem]"
                 render={<Link href="/connexion" />}
               >
                 Espace institutionnel
               </Button>
             </div>
-          </FadeUp>
+          </div>
 
-          <FadeUp
-            delay="short"
-            className="mt-16 max-w-2xl border-t border-white/15 pt-6 text-sm leading-relaxed text-white/55"
-          >
-            Marché initial : République de Guinée · GNF · FR/EN · architecture
-            souveraine compatible VPS DSIG. Environnement de démonstration —
-            aucune affiliation institutionnelle n&apos;est revendiquée sans
-            convention.
-          </FadeUp>
+          <div className="animate-fade-up-late mt-16 flex max-w-3xl flex-col gap-3 border-t border-white/10 pt-6 text-[0.7rem] uppercase tracking-[0.18em] text-[#f7f5f0]/40 md:mt-20 md:flex-row md:items-center md:gap-8">
+            <span>République de Guinée</span>
+            <span className="hidden h-3 w-px bg-white/15 md:block" />
+            <span>GNF · FR / EN</span>
+            <span className="hidden h-3 w-px bg-white/15 md:block" />
+            <span>Architecture souveraine DSIG</span>
+          </div>
         </div>
       </section>
     </div>

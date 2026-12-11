@@ -10,19 +10,36 @@ export function HabitaLinkLogo({
   inverted?: boolean;
 }) {
   return (
-    <div className={cn("flex min-w-0 items-center gap-2.5 sm:gap-3", className)}>
+    <div className={cn("flex min-w-0 items-center gap-3 sm:gap-3.5", className)}>
       <div
-        className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[linear-gradient(145deg,#102B29_0%,#24775A_68%,#D8BB79_130%)] text-[10px] font-semibold tracking-[0.02em] text-white shadow-[0_8px_20px_-12px_rgba(16,43,41,0.65)] sm:h-10 sm:w-10 sm:text-[11px]"
+        className={cn(
+          "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden sm:h-11 sm:w-11",
+          inverted ? "bg-gold/15 ring-1 ring-gold/40" : "bg-brand-deep ring-1 ring-brand-deep/20",
+        )}
         aria-hidden
+        style={{ borderRadius: "0.2rem" }}
       >
-        <span className="relative z-10">H360</span>
-        <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.28),transparent_55%)]" />
+        <svg viewBox="0 0 40 40" className="h-[1.35rem] w-[1.35rem]" fill="none">
+          <path
+            d="M8 28V12l12-6 12 6v16"
+            stroke={inverted ? "#C4A46A" : "#1F6B52"}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14 28V18h12v10"
+            stroke={inverted ? "#F7F5F0" : "#0C1F1C"}
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="20" cy="14" r="1.4" fill={inverted ? "#C4A46A" : "#C4A46A"} />
+        </svg>
       </div>
       {!compact && (
-        <div className="min-w-0 leading-tight">
+        <div className="min-w-0 leading-none">
           <div
             className={cn(
-              "font-heading text-base font-semibold tracking-tight sm:text-lg",
+              "font-heading text-[1.35rem] font-medium tracking-[-0.02em] sm:text-[1.5rem]",
               inverted ? "text-white" : "text-brand-deep dark:text-foreground",
             )}
           >
@@ -31,11 +48,11 @@ export function HabitaLinkLogo({
           </div>
           <div
             className={cn(
-              "hidden max-w-[18rem] text-[11px] leading-snug sm:block",
-              inverted ? "text-white/70" : "text-muted-foreground",
+              "mt-1.5 hidden text-[0.65rem] font-medium uppercase tracking-[0.22em] sm:block",
+              inverted ? "text-white/45" : "text-muted-foreground",
             )}
           >
-            Le logement accessible. Le financement maîtrisé.
+            DSIG Consulting
           </div>
         </div>
       )}

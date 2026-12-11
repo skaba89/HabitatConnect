@@ -217,10 +217,10 @@ export function AppShell({
             onClick={() => setMobileOpen(false)}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70",
+              "group relative flex items-center gap-3 rounded-sm px-3 py-2.5 text-[0.8125rem] tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/70",
               active
-                ? "bg-sidebar-accent text-sidebar-primary shadow-[inset_3px_0_0_0_var(--sidebar-primary)]"
-                : "text-sidebar-foreground/80 hover:bg-sidebar-accent/55 hover:text-sidebar-foreground",
+                ? "bg-sidebar-accent text-sidebar-primary shadow-[inset_2px_0_0_0_var(--sidebar-primary)]"
+                : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
             )}
           >
             <Icon
@@ -247,12 +247,12 @@ export function AppShell({
             <HabitaLinkLogo inverted />
           </Link>
         </div>
-        <div className="px-3 pt-3">
-          <div className="rounded-lg border border-sidebar-border/70 bg-black/15 px-3 py-2">
-            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-sidebar-foreground/50">
+        <div className="px-3 pt-4">
+          <div className="border border-sidebar-border/60 bg-black/20 px-3 py-2.5">
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.22em] text-sidebar-foreground/40">
               Espace actif
             </p>
-            <p className="mt-1 text-sm font-medium text-sidebar-primary">
+            <p className="font-heading mt-1 text-lg font-medium tracking-tight text-sidebar-primary">
               {spaceLabel(session.space)}
             </p>
           </div>
@@ -264,11 +264,11 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/70 bg-white/85 px-4 py-3 backdrop-blur-md dark:bg-card/80">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/60 bg-[#fffcf7]/90 px-4 py-3.5 backdrop-blur-md dark:bg-card/80">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
-                className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+                className="inline-flex size-9 items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
                 aria-label="Ouvrir le menu de navigation"
               >
                 <Menu className="h-4 w-4" />
@@ -290,12 +290,12 @@ export function AppShell({
               </SheetContent>
             </Sheet>
             <div className="min-w-0">
-              <h1 className="font-heading truncate text-lg font-semibold tracking-tight">
+              <h1 className="font-heading truncate text-xl font-medium tracking-tight md:text-2xl">
                 {title}
               </h1>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="mt-0.5 truncate text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                 {session.full_name}
-                <span className="mx-1.5 text-border">·</span>
+                <span className="mx-2 text-border">·</span>
                 <span className="text-brand">{spaceLabel(session.space)}</span>
               </p>
             </div>
