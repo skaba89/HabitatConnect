@@ -13,6 +13,7 @@ const ANCHORS = [
   { id: "solutions", key: "solutions" as const },
   { id: "parcours", key: "parcours" as const },
   { id: "acteurs", key: "acteurs" as const },
+  { id: "presence", key: "presence" as const },
   { id: "dsig", key: "dsig" as const },
   { id: "contact", key: "contact" as const },
   { id: "faq", key: "faq" as const },

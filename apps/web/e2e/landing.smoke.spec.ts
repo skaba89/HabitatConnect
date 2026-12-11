@@ -21,8 +21,12 @@ test.describe("landing smoke", () => {
       page.getByRole("button", { name: /Espace institutionnel/i }),
     ).toBeVisible();
 
+    await expect(
+      page.locator("#hero-title").locator("..").getByText("Société internationale"),
+    ).toBeVisible();
     await expect(page.locator("#solutions")).toBeVisible();
     await expect(page.locator("#parcours")).toBeVisible();
+    await expect(page.locator("#presence")).toBeVisible();
     await expect(page.locator("#contact")).toBeVisible();
     await expect(page.locator("#faq")).toBeVisible();
 

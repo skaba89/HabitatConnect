@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · HabitaLink 360",
   },
   description:
-    "Plateforme institutionnelle de financement du logement et de gestion immobilière — éditée par DSIG Consulting (démonstration privée, données synthétiques).",
+    "Plateforme institutionnelle internationale de financement du logement — éditée par DSIG Consulting (démonstration privée, données synthétiques).",
   applicationName: "HabitaLink 360",
   manifest: "/manifest.webmanifest",
   robots: "index, follow",
@@ -32,14 +32,17 @@ export const metadata: Metadata = {
     "HabitaLink 360",
     "financement logement",
     "DSIG Consulting",
-    "Guinée",
     "PropTech",
+    "SaaS institutionnel",
+    "Afrique de l’Ouest",
+    "international",
   ],
   openGraph: {
     title: "HabitaLink 360",
     description:
-      "Financement du logement maîtrisé — plateforme institutionnelle DSIG Consulting.",
+      "Financement du logement maîtrisé — plateforme institutionnelle internationale DSIG Consulting.",
     locale: "fr_FR",
+    alternateLocale: ["en_GB"],
     type: "website",
     siteName: "HabitaLink 360",
   },

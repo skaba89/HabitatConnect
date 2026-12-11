@@ -187,6 +187,29 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Présence internationale */}
+      <section id="presence" className="border-b border-border/70 bg-white py-20 md:py-24">
+        <div className="hl-section">
+          <p className="hl-eyebrow text-brand">{t.presence.eyebrow}</p>
+          <h2 className="font-heading mt-4 max-w-3xl text-3xl font-bold text-brand-deep md:text-4xl">
+            {t.presence.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">{t.presence.lead}</p>
+          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {t.presence.items.map((item) => (
+              <li key={item.title} className="border-t border-border pt-5">
+                <h3 className="font-heading text-lg font-bold text-brand-deep">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Trust */}
       <section className="border-b border-border/70 bg-[#092820] py-20 text-white md:py-24">
         <div className="hl-section">

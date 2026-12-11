@@ -1,12 +1,13 @@
 # HabitaLink 360
 
-Plateforme souveraine de financement du logement et de gestion immobilière institutionnelle.
+Plateforme institutionnelle internationale de financement du logement et de gestion immobilière.
 
-**Éditeur :** DSIG Consulting — DataSphere Innovation Guinée  
+**Éditeur :** DSIG Consulting — société internationale de conseil et d’ingénierie numérique  
 **Signature :** Le logement accessible. Le financement maîtrisé.  
+**Empreinte :** Afrique de l’Ouest (marché pilote / démo) · Europe (France) · déploiements sur cadrage contractuel  
 **Édition cible (non contractuelle) :** AGUIFIL
 
-> Les données de démonstration sont **synthétiques**. Ce dépôt ne revendique aucun partenariat agréé avec l'AGUIFIL.
+> Les données de démonstration sont **synthétiques**. Ce dépôt ne revendique aucun partenariat agréé avec l'AGUIFIL ni exclusivité territoriale.
 
 ## Stack
 

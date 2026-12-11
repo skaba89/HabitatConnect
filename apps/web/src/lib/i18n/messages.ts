@@ -6,7 +6,8 @@ export const messages = {
       solutions: "Solutions",
       parcours: "Parcours",
       acteurs: "Acteurs",
-      dsig: "DSIG",
+      presence: "Présence",
+      dsig: "Société",
       contact: "Contact",
       faq: "FAQ",
       login: "Connexion",
@@ -14,19 +15,19 @@ export const messages = {
       menu: "Menu",
     },
     hero: {
-      eyebrow: "DSIG Consulting · Guinée",
+      eyebrow: "DSIG Consulting · Société internationale",
       brand: "HabitaLink",
       brandSuffix: "360",
       title: "Le logement accessible. Le financement maîtrisé.",
       lead:
-        "Plateforme institutionnelle pour le cycle de vie du financement du logement — de la demande citoyenne au patrimoine.",
+        "Plateforme institutionnelle internationale pour le cycle de vie du financement du logement — de la demande citoyenne au patrimoine, déployable marché par marché.",
       ctaCitizen: "Portail citoyen",
       ctaInstitution: "Espace institutionnel",
       note: "Environnement de démonstration privée · données synthétiques",
       photoAlt:
-        "Tours résidentielles modernes à Conakry — façades claires, balcons vitrés et jardins tropicaux",
+        "Tours résidentielles modernes — façades claires, balcons vitrés et jardins tropicaux",
       photoCredit:
-        "Visuel habitat contemporain · Kipé / Conakry (style Plaza Center)",
+        "Visuel habitat contemporain · marché Afrique de l’Ouest (style Plaza Center)",
     },
     modules: {
       eyebrow: "Solutions disponibles",
@@ -47,7 +48,7 @@ export const messages = {
         },
         {
           title: "Finance & garanties",
-          body: "Portefeuille, échéanciers Decimal GNF, garanties et simulations.",
+          body: "Portefeuille, échéanciers Decimal (démo GNF), garanties et simulations.",
           href: "/connexion",
         },
         {
@@ -62,7 +63,7 @@ export const messages = {
         },
         {
           title: "Foncier & patrimoine",
-          body: "Registre, carte SVG Guinée, logements et attributions HITL.",
+          body: "Registre, cartographie, logements et attributions sous contrôle humain.",
           href: "/connexion",
         },
       ],
@@ -70,11 +71,11 @@ export const messages = {
     journey: {
       eyebrow: "Parcours de financement",
       title: "De la demande à l’attribution",
-      lead: "Un enchaînement métier contrôlé, auditable et multi-espace.",
+      lead: "Un enchaînement métier contrôlé, auditable et multi-espace — adaptable aux cadres locaux.",
       steps: [
         { title: "Demande", body: "Le citoyen crée son dossier et dépose ses pièces." },
         { title: "Instruction", body: "L’agent vérifie l’éligibilité et complète le dossier." },
-        { title: "Financement", body: "Structuration, garanties et échéanciers en GNF." },
+        { title: "Financement", body: "Structuration, garanties et échéanciers en Decimal." },
         { title: "Décision", body: "Pilotage direction / banque sur données de démonstration." },
         { title: "Patrimoine", body: "Suivi des logements et attributions sous contrôle humain." },
       ],
@@ -90,6 +91,30 @@ export const messages = {
         { title: "Promoteurs & foncier", body: "Programmes, lots, parcelles et patrimoine." },
       ],
     },
+    presence: {
+      eyebrow: "Empreinte",
+      title: "Une société internationale, des déploiements locaux",
+      lead:
+        "HabitaLink 360 est édité pour des mandats institutionnels multi-pays. La démonstration actuelle illustre un premier marché d’Afrique de l’Ouest, sans exclusivité territoriale.",
+      items: [
+        {
+          title: "Afrique de l’Ouest",
+          body: "Marché pilote et données de démo ancrées en contexte guinéen (GNF, cadres locaux).",
+        },
+        {
+          title: "Europe",
+          body: "Gouvernance produit, ingénierie et relation institutionnelle depuis la France.",
+        },
+        {
+          title: "Standards mondiaux",
+          body: "SaaS multi-tenant, auditabilité, Exactitude Decimal, interopérabilité et réversibilité.",
+        },
+        {
+          title: "Expansion maîtrisée",
+          body: "Nouveaux marchés uniquement sur cadrage contractuel — aucune affiliation inventée.",
+        },
+      ],
+    },
     trust: {
       eyebrow: "Réassurance",
       title: "Preuves, pas de promesses marketing",
@@ -103,8 +128,8 @@ export const messages = {
           body: "Isolation organisationnelle prouvée en CI sous rôle applicatif.",
         },
         {
-          title: "Décimal GNF",
-          body: "Montants financiers traités en Decimal — pas de flottants métier.",
+          title: "Exactitude Decimal",
+          body: "Montants traités en Decimal — pas de flottants métier (devise de démo : GNF).",
         },
         {
           title: "Sans affiliation revendiquée",
@@ -115,10 +140,10 @@ export const messages = {
     dsig: {
       eyebrow: "Éditeur",
       title: "Conçu et développé par DSIG Consulting",
-      body: "DataSphere Innovation Guinée — conseil et ingénierie numérique : data, IA, architecture SaaS, cybersécurité, finance et performance.",
+      body: "Société internationale de conseil et d’ingénierie numérique — data, IA, architecture SaaS, cybersécurité, finance et performance. HabitaLink 360 est son produit PropTech institutionnel.",
       link: "Visiter dsig-consulting.com",
       principles: [
-        "Accessibilité et contexte guinéen",
+        "Standards internationaux, contextes locaux",
         "Sécurité et protection des données",
         "Interopérabilité et réversibilité",
         "Transfert de compétences",
@@ -127,7 +152,7 @@ export const messages = {
     contact: {
       eyebrow: "Contact institutionnel",
       title: "Écrire à DSIG Consulting",
-      lead: "Pour une mission en régie, un projet au forfait ou un cadrage HabitaLink. Ne transmettez pas de données sensibles.",
+      lead: "Pour une mission internationale, un déploiement marché ou un cadrage HabitaLink. Ne transmettez pas de données sensibles.",
       name: "Nom",
       org: "Organisation",
       email: "E-mail professionnel",
@@ -135,7 +160,7 @@ export const messages = {
       submit: "Préparer l’e-mail",
       note: "Le formulaire ouvre votre client mail vers contact@dsig-consulting.com — aucun envoi serveur public.",
       emailLabel: "contact@dsig-consulting.com",
-      location: "Conakry, Guinée · France",
+      location: "Conakry · Paris · Missions internationales",
     },
     faq: {
       eyebrow: "FAQ",
@@ -150,12 +175,16 @@ export const messages = {
           a: "Non. Les jeux de données sont synthétiques et destinés à la recette fonctionnelle.",
         },
         {
+          q: "HabitaLink est-il limité à un seul pays ?",
+          a: "Non. La plateforme est conçue pour des déploiements multi-marchés. La démo actuelle illustre un premier marché d’Afrique de l’Ouest.",
+        },
+        {
           q: "HabitaLink est-il partenaire d’un organisme public nommé ?",
           a: "Aucune affiliation n’est revendiquée tant qu’elle n’est pas contractualisée.",
         },
         {
           q: "Qui édite la plateforme ?",
-          a: "DSIG Consulting — DataSphere Innovation Guinée.",
+          a: "DSIG Consulting — société internationale de conseil et d’ingénierie numérique.",
         },
         {
           q: "Quels espaces sont disponibles ?",
@@ -165,7 +194,7 @@ export const messages = {
     },
     footer: {
       product: "HabitaLink 360",
-      editor: "DSIG Consulting",
+      editor: "DSIG Consulting · Société internationale",
       rights: "Démonstration privée · tous droits réservés",
       privacy: "Données synthétiques uniquement",
       legal: "Sans certification réglementaire revendiquée",
@@ -176,7 +205,8 @@ export const messages = {
       solutions: "Solutions",
       parcours: "Journey",
       acteurs: "Actors",
-      dsig: "DSIG",
+      presence: "Presence",
+      dsig: "Company",
       contact: "Contact",
       faq: "FAQ",
       login: "Sign in",
@@ -184,19 +214,19 @@ export const messages = {
       menu: "Menu",
     },
     hero: {
-      eyebrow: "DSIG Consulting · Guinea",
+      eyebrow: "DSIG Consulting · International firm",
       brand: "HabitaLink",
       brandSuffix: "360",
       title: "Accessible housing. Controlled financing.",
       lead:
-        "Institutional platform for the housing-finance lifecycle — from citizen application to property portfolio.",
+        "International institutional platform for the housing-finance lifecycle — from citizen application to property portfolio, deployable market by market.",
       ctaCitizen: "Citizen portal",
       ctaInstitution: "Institutional space",
       note: "Private demonstration environment · synthetic data",
       photoAlt:
-        "Modern residential towers in Conakry — light façades, glass balconies and tropical gardens",
+        "Modern residential towers — light façades, glass balconies and tropical gardens",
       photoCredit:
-        "Contemporary housing visual · Kipé / Conakry (Plaza Center style)",
+        "Contemporary housing visual · West Africa market (Plaza Center style)",
     },
     modules: {
       eyebrow: "Available solutions",
@@ -216,7 +246,7 @@ export const messages = {
         },
         {
           title: "Finance & guarantees",
-          body: "Portfolio, Decimal GNF schedules, guarantees and simulations.",
+          body: "Portfolio, Decimal schedules (GNF demo), guarantees and simulations.",
           href: "/connexion",
         },
         {
@@ -231,7 +261,7 @@ export const messages = {
         },
         {
           title: "Land & property",
-          body: "Registry, Guinea SVG map, housing units and HITL attributions.",
+          body: "Registry, mapping, housing units and human-controlled attributions.",
           href: "/connexion",
         },
       ],
@@ -239,11 +269,11 @@ export const messages = {
     journey: {
       eyebrow: "Financing journey",
       title: "From application to attribution",
-      lead: "A controlled, auditable, multi-space business flow.",
+      lead: "A controlled, auditable, multi-space business flow — adaptable to local frameworks.",
       steps: [
         { title: "Apply", body: "Citizens create a file and upload supporting documents." },
         { title: "Instruct", body: "Agents verify eligibility and complete the file." },
-        { title: "Finance", body: "Structuring, guarantees and schedules in GNF." },
+        { title: "Finance", body: "Structuring, guarantees and Decimal schedules." },
         { title: "Decide", body: "Executive / bank oversight on demonstration data." },
         { title: "Portfolio", body: "Housing units and attributions under human control." },
       ],
@@ -259,6 +289,30 @@ export const messages = {
         { title: "Developers & land", body: "Programmes, lots, parcels and property." },
       ],
     },
+    presence: {
+      eyebrow: "Footprint",
+      title: "An international firm, local deployments",
+      lead:
+        "HabitaLink 360 is built for multi-country institutional mandates. This demonstration illustrates a first West African market, without territorial exclusivity.",
+      items: [
+        {
+          title: "West Africa",
+          body: "Pilot market and demo data grounded in a Guinean context (GNF, local frameworks).",
+        },
+        {
+          title: "Europe",
+          body: "Product governance, engineering and institutional relations from France.",
+        },
+        {
+          title: "Global standards",
+          body: "Multi-tenant SaaS, auditability, Decimal accuracy, interoperability and reversibility.",
+        },
+        {
+          title: "Controlled expansion",
+          body: "New markets only under contractual scoping — no invented affiliations.",
+        },
+      ],
+    },
     trust: {
       eyebrow: "Assurance",
       title: "Evidence, not marketing claims",
@@ -272,8 +326,8 @@ export const messages = {
           body: "Organisation isolation proven in CI under the app role.",
         },
         {
-          title: "Decimal GNF",
-          body: "Financial amounts use Decimal — no business floats.",
+          title: "Decimal accuracy",
+          body: "Amounts use Decimal — no business floats (demo currency: GNF).",
         },
         {
           title: "No claimed affiliation",
@@ -284,10 +338,10 @@ export const messages = {
     dsig: {
       eyebrow: "Publisher",
       title: "Designed and built by DSIG Consulting",
-      body: "DataSphere Innovation Guinea — digital consulting and engineering: data, AI, SaaS architecture, cybersecurity, finance and performance.",
+      body: "International digital consulting and engineering firm — data, AI, SaaS architecture, cybersecurity, finance and performance. HabitaLink 360 is its institutional PropTech product.",
       link: "Visit dsig-consulting.com",
       principles: [
-        "Accessibility and Guinean context",
+        "International standards, local contexts",
         "Security and data protection",
         "Interoperability and reversibility",
         "Skills transfer",
@@ -296,7 +350,7 @@ export const messages = {
     contact: {
       eyebrow: "Institutional contact",
       title: "Write to DSIG Consulting",
-      lead: "For staff augmentation, fixed-price delivery or HabitaLink scoping. Do not send sensitive data.",
+      lead: "For an international engagement, a market rollout or HabitaLink scoping. Do not send sensitive data.",
       name: "Name",
       org: "Organisation",
       email: "Work email",
@@ -304,7 +358,7 @@ export const messages = {
       submit: "Prepare email",
       note: "The form opens your mail client to contact@dsig-consulting.com — no public server submit.",
       emailLabel: "contact@dsig-consulting.com",
-      location: "Conakry, Guinea · France",
+      location: "Conakry · Paris · International assignments",
     },
     faq: {
       eyebrow: "FAQ",
@@ -319,12 +373,16 @@ export const messages = {
           a: "No. Datasets are synthetic and intended for functional staging.",
         },
         {
+          q: "Is HabitaLink limited to one country?",
+          a: "No. The platform is designed for multi-market deployments. This demo illustrates a first West African market.",
+        },
+        {
           q: "Is HabitaLink partnered with a named public body?",
           a: "No affiliation is claimed until it is contractual.",
         },
         {
           q: "Who publishes the platform?",
-          a: "DSIG Consulting — DataSphere Innovation Guinea.",
+          a: "DSIG Consulting — an international digital consulting and engineering firm.",
         },
         {
           q: "Which spaces are available?",
@@ -334,7 +392,7 @@ export const messages = {
     },
     footer: {
       product: "HabitaLink 360",
-      editor: "DSIG Consulting",
+      editor: "DSIG Consulting · International firm",
       rights: "Private demonstration · all rights reserved",
       privacy: "Synthetic data only",
       legal: "No regulatory certification claimed",

@@ -66,7 +66,8 @@ export default function LoginPage() {
           <div className="hl-gold-rule mt-8" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
             Espaces citoyen, instruction, finance, banque et direction —
-            démonstration institutionnelle conçue par DSIG Consulting.
+            démonstration institutionnelle internationale conçue par DSIG
+            Consulting.
           </p>
         </div>
         <p className="relative z-10 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/40">
