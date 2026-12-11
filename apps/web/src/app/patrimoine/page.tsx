@@ -22,7 +22,7 @@ import { listAttributions, listUnits } from "@/lib/api";
 const NAV = [
   { href: "/patrimoine", label: "Synthèse" },
   { href: "/patrimoine/logements", label: "Stock logements" },
-  { href: "/patrimoine/attributions", label: "Attributions" },
+  { href: "/patrimoine/attributions", label: "Attributions HITL" },
 ];
 
 export default function HeritageHomePage() {
@@ -38,11 +38,17 @@ export default function HeritageHomePage() {
     for (const u of units.items) {
       byStatus[u.status] = (byStatus[u.status] || 0) + 1;
     }
+    const attrByStatus: Record<string, number> = {};
+    for (const a of attributions.items) {
+      attrByStatus[a.status] = (attrByStatus[a.status] || 0) + 1;
+    }
     return {
       totalUnits: units.items.length,
-      attributed: attributions.items.length,
-      vacant: byStatus.vacant || byStatus.available || 0,
-      occupied: byStatus.occupied || byStatus.attributed || 0,
+      available: byStatus.available || 0,
+      reserved: byStatus.reserved || 0,
+      attributed: byStatus.attributed || 0,
+      proposed: attrByStatus.proposed || 0,
+      approved: attrByStatus.approved || 0,
       byStatus,
     };
   }, [units.items, attributions.items]);
@@ -58,10 +64,13 @@ export default function HeritageHomePage() {
         <PageHeader
           eyebrow="Patrimoine · DSIG"
           title="Synthèse du parc"
-          description="Vue consolidée des logements en stock et des attributions. Données optionnelles tant que l'API immobilier n'est pas fusionnée."
+          description="Stock logements et attributions HITL — /api/v1/immobilier/units & /attributions."
           actions={
-            <Button variant="outline" render={<Link href="/patrimoine/logements" />}>
-              Voir le stock
+            <Button
+              variant="outline"
+              render={<Link href="/patrimoine/attributions" />}
+            >
+              Attributions HITL
             </Button>
           }
         />
@@ -76,7 +85,7 @@ export default function HeritageHomePage() {
             <EmptyState
               icon={Home}
               title="API patrimoine indisponible"
-              description="Les endpoints /api/v1/units et /api/v1/attributions ne sont pas encore déployés. L'espace reste prêt pour l'intégration."
+              description="Les endpoints immobilier units/attributions ne sont pas encore déployés. L'espace reste prêt."
             />
           )}
           {!loading && !error && !unavailable && (
@@ -85,17 +94,17 @@ export default function HeritageHomePage() {
                 <Metric
                   label="Logements en stock"
                   value={synthesis.totalUnits}
-                  hint="Unités connues du parc"
+                  hint={`${synthesis.available} disponibles`}
                 />
                 <Metric
-                  label="Attributions"
-                  value={synthesis.attributed}
-                  hint="Dossiers d'attribution"
+                  label="Réservés / attribués"
+                  value={synthesis.reserved + synthesis.attributed}
+                  hint={`${synthesis.reserved} réservés · ${synthesis.attributed} attribués`}
                 />
                 <Metric
-                  label="Disponibles / vacants"
-                  value={synthesis.vacant}
-                  hint={`${synthesis.occupied} occupés ou attribués`}
+                  label="Attributions HITL"
+                  value={synthesis.proposed + synthesis.approved}
+                  hint={`${synthesis.proposed} proposées · ${synthesis.approved} approuvées`}
                 />
               </div>
 

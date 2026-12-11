@@ -25,7 +25,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useSoftList } from "@/hooks/use-soft-list";
-import { listUnits } from "@/lib/api";
+import { formatArea, formatGnf, listUnits } from "@/lib/api";
 
 const NAV = [
   { href: "/promoteur", label: "Programmes" },
@@ -44,8 +44,8 @@ export default function PromoterLotsPage() {
       const matchesQuery =
         !q ||
         u.code.toLowerCase().includes(q) ||
-        (u.program_name || "").toLowerCase().includes(q) ||
-        (u.typology || "").toLowerCase().includes(q);
+        u.typology.toLowerCase().includes(q) ||
+        (u.building_block || "").toLowerCase().includes(q);
       const matchesStatus = statusFilter === "all" || u.status === statusFilter;
       return matchesQuery && matchesStatus;
     });
@@ -57,7 +57,7 @@ export default function PromoterLotsPage() {
         <PageHeader
           eyebrow="Promoteur"
           title="Avancement des lots"
-          description="Suivi unitaire des logements / lots rattachés aux programmes."
+          description="Suivi unitaire des logements — /api/v1/immobilier/units."
         />
       </SectionReveal>
       <SpaceNav items={NAV} />
@@ -67,7 +67,7 @@ export default function PromoterLotsPage() {
           <FilterBar
             query={query}
             onQueryChange={setQuery}
-            placeholder="Code lot, programme, typologie…"
+            placeholder="Code lot, typologie, bloc…"
             filters={
               <select
                 className="h-9 rounded-lg border border-input bg-background px-3 text-sm"
@@ -76,8 +76,7 @@ export default function PromoterLotsPage() {
                 aria-label="Filtrer par statut"
               >
                 <option value="all">Tous les statuts</option>
-                <option value="planning">Planification</option>
-                <option value="construction">Chantier</option>
+                <option value="draft">Brouillon</option>
                 <option value="available">Disponible</option>
                 <option value="reserved">Réservé</option>
                 <option value="attributed">Attribué</option>
@@ -92,7 +91,7 @@ export default function PromoterLotsPage() {
               title={unavailable ? "API lots indisponible" : "Aucun lot"}
               description={
                 unavailable
-                  ? "L'endpoint /api/v1/units n'est pas encore fusionné. Affichage vide volontaire."
+                  ? "L'endpoint /api/v1/immobilier/units n'est pas encore fusionné."
                   : "Aucun lot ne correspond à ce filtre."
               }
             />
@@ -103,9 +102,10 @@ export default function PromoterLotsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Lot</TableHead>
-                    <TableHead>Programme</TableHead>
                     <TableHead>Typologie</TableHead>
-                    <TableHead>Étage</TableHead>
+                    <TableHead>Surface</TableHead>
+                    <TableHead>Prix</TableHead>
+                    <TableHead>Bloc / étage</TableHead>
                     <TableHead>Statut</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -113,9 +113,14 @@ export default function PromoterLotsPage() {
                   {filtered.map((u) => (
                     <TableRow key={u.id}>
                       <TableCell className="font-medium">{u.code}</TableCell>
-                      <TableCell>{u.program_name || "—"}</TableCell>
-                      <TableCell>{u.typology || "—"}</TableCell>
-                      <TableCell>{u.floor ?? "—"}</TableCell>
+                      <TableCell>{u.typology}</TableCell>
+                      <TableCell>{formatArea(u.surface_m2)}</TableCell>
+                      <TableCell>{formatGnf(u.price_gnf)}</TableCell>
+                      <TableCell>
+                        {[u.building_block, u.floor_number != null ? `Étage ${u.floor_number}` : null]
+                          .filter(Boolean)
+                          .join(" · ") || "—"}
+                      </TableCell>
                       <TableCell>
                         <StatusPill status={u.status} />
                       </TableCell>

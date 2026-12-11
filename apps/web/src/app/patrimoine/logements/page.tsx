@@ -25,12 +25,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useSoftList } from "@/hooks/use-soft-list";
-import { listUnits } from "@/lib/api";
+import { formatArea, formatGnf, listUnits } from "@/lib/api";
 
 const NAV = [
   { href: "/patrimoine", label: "Synthèse" },
   { href: "/patrimoine/logements", label: "Stock logements" },
-  { href: "/patrimoine/attributions", label: "Attributions" },
+  { href: "/patrimoine/attributions", label: "Attributions HITL" },
 ];
 
 export default function HeritageUnitsPage() {
@@ -44,8 +44,8 @@ export default function HeritageUnitsPage() {
       const matchesQuery =
         !q ||
         u.code.toLowerCase().includes(q) ||
-        (u.program_name || "").toLowerCase().includes(q) ||
-        (u.typology || "").toLowerCase().includes(q);
+        u.typology.toLowerCase().includes(q) ||
+        (u.building_block || "").toLowerCase().includes(q);
       const matchesStatus = statusFilter === "all" || u.status === statusFilter;
       return matchesQuery && matchesStatus;
     });
@@ -57,7 +57,7 @@ export default function HeritageUnitsPage() {
         <PageHeader
           eyebrow="Patrimoine"
           title="Stock de logements"
-          description="Inventaire des unités — vacantes, réservées, attribuées ou occupées."
+          description="Inventaire des unités — draft, available, reserved, attributed."
         />
       </SectionReveal>
       <SpaceNav items={NAV} />
@@ -67,7 +67,7 @@ export default function HeritageUnitsPage() {
           <FilterBar
             query={query}
             onQueryChange={setQuery}
-            placeholder="Code, programme, typologie…"
+            placeholder="Code, typologie, bloc…"
             filters={
               <select
                 className="h-9 rounded-lg border border-input bg-background px-3 text-sm"
@@ -76,11 +76,10 @@ export default function HeritageUnitsPage() {
                 aria-label="Filtrer par statut"
               >
                 <option value="all">Tous les statuts</option>
-                <option value="vacant">Vacant</option>
+                <option value="draft">Brouillon</option>
                 <option value="available">Disponible</option>
                 <option value="reserved">Réservé</option>
                 <option value="attributed">Attribué</option>
-                <option value="occupied">Occupé</option>
               </select>
             }
           />
@@ -92,7 +91,7 @@ export default function HeritageUnitsPage() {
               title={unavailable ? "API logements indisponible" : "Aucun logement"}
               description={
                 unavailable
-                  ? "L'endpoint /api/v1/units n'est pas encore disponible."
+                  ? "L'endpoint /api/v1/immobilier/units n'est pas encore disponible."
                   : "Aucun logement ne correspond à ce filtre."
               }
             />
@@ -103,9 +102,9 @@ export default function HeritageUnitsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Code</TableHead>
-                    <TableHead>Programme</TableHead>
                     <TableHead>Typologie</TableHead>
-                    <TableHead>Parcelle</TableHead>
+                    <TableHead>Surface</TableHead>
+                    <TableHead>Prix</TableHead>
                     <TableHead>Statut</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -113,9 +112,9 @@ export default function HeritageUnitsPage() {
                   {filtered.map((u) => (
                     <TableRow key={u.id}>
                       <TableCell className="font-medium">{u.code}</TableCell>
-                      <TableCell>{u.program_name || "—"}</TableCell>
-                      <TableCell>{u.typology || "—"}</TableCell>
-                      <TableCell>{u.parcel_ref || "—"}</TableCell>
+                      <TableCell>{u.typology}</TableCell>
+                      <TableCell>{formatArea(u.surface_m2)}</TableCell>
+                      <TableCell>{formatGnf(u.price_gnf)}</TableCell>
                       <TableCell>
                         <StatusPill status={u.status} />
                       </TableCell>

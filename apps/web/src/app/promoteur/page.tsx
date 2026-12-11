@@ -46,8 +46,9 @@ export default function PromoterHomePage() {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.code.toLowerCase().includes(q) ||
-        (p.commune || "").toLowerCase().includes(q) ||
-        p.status.toLowerCase().includes(q),
+        p.commune.toLowerCase().includes(q) ||
+        p.status.toLowerCase().includes(q) ||
+        (p.promoter_name || "").toLowerCase().includes(q),
     );
   }, [items, query]);
 
@@ -57,7 +58,7 @@ export default function PromoterHomePage() {
         <PageHeader
           eyebrow="Immobilier · DSIG"
           title="Programmes immobiliers"
-          description="Pilotage des programmes, avancement des lots et documents de chantier. API mock-friendly — états vides si le backend immobilier n'est pas encore déployé."
+          description="Pilotage des programmes et lots. Soft-fetch sur /api/v1/immobilier/programs — empty state si l'API n'est pas encore fusionnée."
           actions={
             <Button variant="outline" render={<Link href="/promoteur/lots" />}>
               Voir les lots
@@ -72,21 +73,17 @@ export default function PromoterHomePage() {
           <FilterBar
             query={query}
             onQueryChange={setQuery}
-            placeholder="Code, nom, commune, statut…"
+            placeholder="Code, nom, commune, promoteur…"
           />
           {loading && <LoadingState />}
           {!loading && error && <ErrorState description={error} onRetry={refresh} />}
           {!loading && !error && (unavailable || filtered.length === 0) && (
             <EmptyState
               icon={Building2}
-              title={
-                unavailable
-                  ? "API programmes indisponible"
-                  : "Aucun programme"
-              }
+              title={unavailable ? "API programmes indisponible" : "Aucun programme"}
               description={
                 unavailable
-                  ? "L'endpoint /api/v1/programs n'est pas encore disponible. L'interface reste prête pour l'intégration FastAPI."
+                  ? "L'endpoint /api/v1/immobilier/programs n'est pas encore disponible."
                   : "Aucun programme ne correspond à ce filtre."
               }
             />
@@ -108,47 +105,28 @@ function ProgramsTable({ programs }: { programs: HousingProgram[] }) {
           <TableRow>
             <TableHead>Programme</TableHead>
             <TableHead>Localisation</TableHead>
-            <TableHead>Lots</TableHead>
-            <TableHead>Avancement</TableHead>
+            <TableHead>Lots prévus</TableHead>
+            <TableHead>Promoteur</TableHead>
             <TableHead>Statut</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {programs.map((p) => {
-            const progress =
-              p.progress_percent ??
-              (p.lots_total
-                ? Math.round(((p.lots_completed || 0) / p.lots_total) * 100)
-                : 0);
-            return (
-              <TableRow key={p.id}>
-                <TableCell>
-                  <div className="font-medium">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{p.code}</div>
-                </TableCell>
-                <TableCell>
-                  {[p.region, p.commune].filter(Boolean).join(" / ") || "—"}
-                </TableCell>
-                <TableCell>
-                  {p.lots_completed ?? 0}/{p.lots_total ?? "—"}
-                </TableCell>
-                <TableCell>
-                  <div className="flex min-w-[7rem] items-center gap-2">
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
-                      <div
-                        className="h-full rounded-full bg-brand"
-                        style={{ width: `${Math.min(100, progress)}%` }}
-                      />
-                    </div>
-                    <span className="text-xs text-muted-foreground">{progress}%</span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <StatusPill status={p.status} />
-                </TableCell>
-              </TableRow>
-            );
-          })}
+          {programs.map((p) => (
+            <TableRow key={p.id}>
+              <TableCell>
+                <div className="font-medium">{p.name}</div>
+                <div className="text-xs text-muted-foreground">{p.code}</div>
+              </TableCell>
+              <TableCell>
+                {p.region} / {p.commune}
+              </TableCell>
+              <TableCell className="tabular-nums">{p.planned_units}</TableCell>
+              <TableCell>{p.promoter_name || "—"}</TableCell>
+              <TableCell>
+                <StatusPill status={p.status} />
+              </TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </DataTableShell>

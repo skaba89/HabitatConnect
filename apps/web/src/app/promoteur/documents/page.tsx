@@ -55,7 +55,7 @@ export default function PromoterDocumentsPage() {
         <PageHeader
           eyebrow="Promoteur"
           title="Documents de chantier"
-          description="Plans, PV, autorisations et pièces rattachées aux programmes."
+          description="Plans, PV et autorisations. Endpoint GED chantier optionnel — empty state poli si non déployé."
         />
       </SectionReveal>
       <SpaceNav items={NAV} />
@@ -73,11 +73,11 @@ export default function PromoterDocumentsPage() {
             <EmptyState
               icon={FolderOpen}
               title={
-                unavailable ? "API documents chantier indisponible" : "Aucun document"
+                unavailable ? "GED chantier non branchée" : "Aucun document"
               }
               description={
                 unavailable
-                  ? "L'endpoint /api/v1/programs/documents n'est pas encore disponible."
+                  ? "Pas encore d'endpoint documents chantier sur l'API immobilier. L'UI est prête pour l'intégration."
                   : "Aucun document ne correspond à ce filtre."
               }
             />
@@ -91,7 +91,6 @@ export default function PromoterDocumentsPage() {
                     <TableHead>Type</TableHead>
                     <TableHead>Programme</TableHead>
                     <TableHead>Statut</TableHead>
-                    <TableHead>Déposé</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -102,11 +101,6 @@ export default function PromoterDocumentsPage() {
                       <TableCell>{d.program_name || "—"}</TableCell>
                       <TableCell>
                         <StatusPill status={d.status} />
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {d.uploaded_at
-                          ? new Date(d.uploaded_at).toLocaleDateString("fr-FR")
-                          : "—"}
                       </TableCell>
                     </TableRow>
                   ))}

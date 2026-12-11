@@ -26,34 +26,40 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useSoftList } from "@/hooks/use-soft-list";
-import { listParcels } from "@/lib/api";
+import { listParcels, listPrograms } from "@/lib/api";
 
 const NAV = [
   { href: "/foncier", label: "Parcelles" },
+  { href: "/foncier/registre", label: "Registre foncier" },
   { href: "/foncier/rattachement", label: "Rattachement programme" },
 ];
 
 export default function LandAttachmentPage() {
-  const { items, loading, error, unavailable, refresh } = useSoftList(listParcels);
+  const parcels = useSoftList(listParcels);
+  const programs = useSoftList(listPrograms);
   const [query, setQuery] = useState("");
+
+  const programMap = useMemo(() => {
+    const map = new Map<string, { code: string; name: string }>();
+    for (const p of programs.items) {
+      map.set(p.id, { code: p.code, name: p.name });
+    }
+    return map;
+  }, [programs.items]);
 
   const linked = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((p) => {
-      const hasLink = Boolean(p.program_id || p.program_code || p.program_name);
-      if (!hasLink) return false;
+    return parcels.items.filter((p) => {
+      const prog = programMap.get(p.housing_program_id);
+      if (!prog && !p.housing_program_id) return false;
       if (!q) return true;
       return (
         p.cadastral_ref.toLowerCase().includes(q) ||
-        (p.program_name || "").toLowerCase().includes(q) ||
-        (p.program_code || "").toLowerCase().includes(q)
+        (prog?.name || "").toLowerCase().includes(q) ||
+        (prog?.code || "").toLowerCase().includes(q)
       );
     });
-  }, [items, query]);
-
-  const unlinkedCount = items.filter(
-    (p) => !(p.program_id || p.program_code || p.program_name),
-  ).length;
+  }, [parcels.items, query, programMap]);
 
   return (
     <AppShell title="Rattachement programme">
@@ -61,7 +67,7 @@ export default function LandAttachmentPage() {
         <PageHeader
           eyebrow="Foncier"
           title="Rattachement aux programmes"
-          description="Vue des parcelles déjà liées à un programme immobilier. Le rattachement écrit sera branché lorsque l'API foncière sera disponible."
+          description="Chaque parcelle est liée à un programme immobilier (housing_program_id)."
         />
       </SectionReveal>
       <SpaceNav items={NAV} />
@@ -74,58 +80,66 @@ export default function LandAttachmentPage() {
               onQueryChange={setQuery}
               placeholder="Parcelle ou programme…"
             />
-            {loading && <LoadingState />}
-            {!loading && error && (
-              <ErrorState description={error} onRetry={refresh} />
+            {parcels.loading && <LoadingState />}
+            {!parcels.loading && parcels.error && (
+              <ErrorState description={parcels.error} onRetry={parcels.refresh} />
             )}
-            {!loading && !error && (unavailable || linked.length === 0) && (
-              <EmptyState
-                icon={Link2}
-                title={
-                  unavailable
-                    ? "API parcelles indisponible"
-                    : "Aucun rattachement"
-                }
-                description={
-                  unavailable
-                    ? "Impossible de lister les rattachements tant que /api/v1/parcels n'est pas déployé."
-                    : unlinkedCount > 0
-                      ? `${unlinkedCount} parcelle(s) sans programme — aucun lien actif pour ce filtre.`
-                      : "Aucun rattachement parcelle ↔ programme pour le moment."
-                }
-              />
-            )}
-            {!loading && !error && !unavailable && linked.length > 0 && (
-              <DataTableShell>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Parcelle</TableHead>
-                      <TableHead>Programme</TableHead>
-                      <TableHead>Statut foncier</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {linked.map((p) => (
-                      <TableRow key={p.id}>
-                        <TableCell className="font-medium">{p.cadastral_ref}</TableCell>
-                        <TableCell>
-                          <div>{p.program_name || "—"}</div>
-                          {p.program_code ? (
-                            <div className="text-xs text-muted-foreground">
-                              {p.program_code}
-                            </div>
-                          ) : null}
-                        </TableCell>
-                        <TableCell>
-                          <StatusPill status={p.status} />
-                        </TableCell>
+            {!parcels.loading &&
+              !parcels.error &&
+              (parcels.unavailable || linked.length === 0) && (
+                <EmptyState
+                  icon={Link2}
+                  title={
+                    parcels.unavailable
+                      ? "API parcelles indisponible"
+                      : "Aucun rattachement"
+                  }
+                  description={
+                    parcels.unavailable
+                      ? "Impossible de lister les rattachements tant que /api/v1/immobilier/parcels n'est pas déployé."
+                      : "Aucune parcelle rattachée pour ce filtre."
+                  }
+                />
+              )}
+            {!parcels.loading &&
+              !parcels.error &&
+              !parcels.unavailable &&
+              linked.length > 0 && (
+                <DataTableShell>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Parcelle</TableHead>
+                        <TableHead>Programme</TableHead>
+                        <TableHead>Statut foncier</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </DataTableShell>
-            )}
+                    </TableHeader>
+                    <TableBody>
+                      {linked.map((p) => {
+                        const prog = programMap.get(p.housing_program_id);
+                        return (
+                          <TableRow key={p.id}>
+                            <TableCell className="font-medium">
+                              {p.cadastral_ref}
+                            </TableCell>
+                            <TableCell>
+                              <div>{prog?.name || "—"}</div>
+                              {prog?.code ? (
+                                <div className="text-xs text-muted-foreground">
+                                  {prog.code}
+                                </div>
+                              ) : null}
+                            </TableCell>
+                            <TableCell>
+                              <StatusPill status={p.status} />
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </DataTableShell>
+              )}
           </SectionPanel>
         </SectionReveal>
 
@@ -145,7 +159,7 @@ export default function LandAttachmentPage() {
                 {
                   id: "2",
                   label: "Instruction foncière",
-                  detail: "Statut et litiges",
+                  detail: "Sécurisation / titre / litige",
                   state: "current",
                 },
                 {

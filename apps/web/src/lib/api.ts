@@ -77,17 +77,84 @@ export async function apiFetchSoft<T>(
   }
 }
 
+const IMMO = "/api/v1/immobilier";
+
 export type HousingProgram = {
   id: string;
   code: string;
   name: string;
+  description?: string | null;
+  commune: string;
+  region: string;
   status: string;
-  region?: string | null;
-  commune?: string | null;
-  lots_total?: number;
-  lots_completed?: number;
-  progress_percent?: number;
-  updated_at?: string | null;
+  planned_units: number;
+  promoter_name?: string | null;
+  currency?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type LandParcel = {
+  id: string;
+  housing_program_id: string;
+  cadastral_ref: string;
+  commune: string;
+  quartier?: string | null;
+  area_m2: string | number;
+  status: string;
+  title_number?: string | null;
+  notes?: string | null;
+  created_at?: string;
+  updated_at?: string;
+  /** Enriched client-side when programs are loaded */
+  program_name?: string | null;
+  program_code?: string | null;
+};
+
+export type HousingUnit = {
+  id: string;
+  housing_program_id: string;
+  land_parcel_id?: string | null;
+  code: string;
+  typology: string;
+  surface_m2: string | number;
+  price_gnf: string | number;
+  status: string;
+  building_block?: string | null;
+  floor_number?: number | null;
+  currency?: string;
+  created_at?: string;
+  updated_at?: string;
+  program_name?: string | null;
+  parcel_ref?: string | null;
+};
+
+export type UnitAttribution = {
+  id: string;
+  reference: string;
+  housing_unit_id: string;
+  citizen_profile_id: string;
+  housing_application_id?: string | null;
+  status: string;
+  proposed_by_user_id?: string | null;
+  decided_by_user_id?: string | null;
+  proposed_at: string;
+  decided_at?: string | null;
+  proposal_notes?: string | null;
+  decision_notes?: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type LandRegistryRecord = {
+  id: string;
+  land_parcel_id: string;
+  record_type: string;
+  reference: string;
+  holder_name: string;
+  recorded_on: string;
+  status: string;
+  notes?: string | null;
 };
 
 export type ConstructionDocument = {
@@ -100,63 +167,67 @@ export type ConstructionDocument = {
   uploaded_at?: string | null;
 };
 
-export type Parcel = {
-  id: string;
-  cadastral_ref: string;
-  status: string;
-  area_m2?: number | null;
-  commune?: string | null;
-  region?: string | null;
-  program_id?: string | null;
-  program_code?: string | null;
-  program_name?: string | null;
-};
-
-export type HousingUnit = {
-  id: string;
-  code: string;
-  typology?: string | null;
-  floor?: number | null;
-  status: string;
-  program_id?: string | null;
-  program_name?: string | null;
-  parcel_id?: string | null;
-  parcel_ref?: string | null;
-};
-
-export type Attribution = {
-  id: string;
-  unit_id: string;
-  unit_code?: string | null;
-  citizen_name?: string | null;
-  status: string;
-  attributed_at?: string | null;
-  program_name?: string | null;
-  typology?: string | null;
-};
-
 export function listPrograms(token: string) {
-  return apiFetchSoft<HousingProgram[]>("/api/v1/programs", { token }, []);
+  return apiFetchSoft<HousingProgram[]>(`${IMMO}/programs`, { token }, []);
 }
 
+export function listParcels(token: string) {
+  return apiFetchSoft<LandParcel[]>(`${IMMO}/parcels`, { token }, []);
+}
+
+export function listUnits(token: string) {
+  return apiFetchSoft<HousingUnit[]>(`${IMMO}/units`, { token }, []);
+}
+
+export function listAttributions(token: string, status?: string) {
+  const q = status ? `?status=${encodeURIComponent(status)}` : "";
+  return apiFetchSoft<UnitAttribution[]>(`${IMMO}/attributions${q}`, { token }, []);
+}
+
+export function listLandRegistry(token: string, parcelId?: string) {
+  const q = parcelId ? `?parcel_id=${encodeURIComponent(parcelId)}` : "";
+  return apiFetchSoft<LandRegistryRecord[]>(`${IMMO}/land-registry${q}`, { token }, []);
+}
+
+/** GED chantier — pas encore dans l'API immobilier ; soft-404 attendu. */
 export function listProgramDocuments(token: string) {
   return apiFetchSoft<ConstructionDocument[]>(
-    "/api/v1/programs/documents",
+    `${IMMO}/programs/documents`,
     { token },
     [],
   );
 }
 
-export function listParcels(token: string) {
-  return apiFetchSoft<Parcel[]>("/api/v1/parcels", { token }, []);
+export function proposeAttribution(
+  token: string,
+  body: {
+    housing_unit_id: string;
+    citizen_profile_id: string;
+    housing_application_id?: string | null;
+    proposal_notes?: string | null;
+  },
+) {
+  return apiFetch<UnitAttribution>(`${IMMO}/attributions/propose`, {
+    method: "POST",
+    token,
+    body: JSON.stringify(body),
+  });
 }
 
-export function listUnits(token: string) {
-  return apiFetchSoft<HousingUnit[]>("/api/v1/units", { token }, []);
-}
-
-export function listAttributions(token: string) {
-  return apiFetchSoft<Attribution[]>("/api/v1/attributions", { token }, []);
+export function decideAttribution(
+  token: string,
+  attributionId: string,
+  decision: "approved" | "rejected",
+  decision_notes?: string,
+) {
+  return apiFetch<UnitAttribution>(
+    `${IMMO}/attributions/${attributionId}/decision`,
+    {
+      method: "POST",
+      token,
+      body: JSON.stringify({ decision, decision_notes }),
+    },
+  );
 }
 
 export function formatGnf(value: string | number | null | undefined) {
@@ -168,6 +239,13 @@ export function formatGnf(value: string | number | null | undefined) {
     currency: "GNF",
     maximumFractionDigits: 0,
   }).format(n);
+}
+
+export function formatArea(value: string | number | null | undefined) {
+  if (value === null || value === undefined || value === "") return "—";
+  const n = typeof value === "number" ? value : Number(value);
+  if (Number.isNaN(n)) return String(value);
+  return `${n.toLocaleString("fr-FR")} m²`;
 }
 
 export { API_BASE };
