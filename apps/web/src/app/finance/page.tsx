@@ -3,6 +3,7 @@
 import { startTransition, useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { FinanceNav } from "@/components/finance";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   DataTableShell,
@@ -133,6 +134,8 @@ export default function FinancePortfolioPage() {
           description="Génération d'échéanciers Decimal et transmission bancaire. Aucune décision de crédit autonome."
         />
       </SectionReveal>
+
+      <FinanceNav />
 
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
         <SectionReveal delayMs={40}>

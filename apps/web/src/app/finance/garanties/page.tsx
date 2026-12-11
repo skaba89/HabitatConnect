@@ -3,6 +3,7 @@
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { FinanceNav } from "@/components/finance";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   EmptyState,
@@ -98,6 +99,8 @@ export default function GuaranteesPage() {
           description="Réservation sous plafond avec verrouillage transactionnel. Dépassement refusé (409)."
         />
       </SectionReveal>
+
+      <FinanceNav />
 
       {loading && <LoadingState rows={4} />}
       {!loading && error && (
