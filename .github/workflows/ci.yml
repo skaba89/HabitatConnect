@@ -40,12 +40,28 @@ jobs:
           pip install -r requirements.txt
       - name: Lint
         run: ruff check app tests
+      # Bootstrap non-superuser app role so RLS FORCE policies are enforceable.
+      # Existing suites keep DATABASE_URL=habitalink (superuser → RLS bypass).
+      - name: Ensure habitalink_app DB role
+        env:
+          DATABASE_URL: postgresql+psycopg://habitalink:habitalink_dev@127.0.0.1:5432/habitalink_test
+        run: |
+          export PYTHONPATH=.
+          python scripts/ensure_habitalink_app_role.py
       - name: Test
         env:
           DATABASE_URL: postgresql+psycopg://habitalink:habitalink_dev@127.0.0.1:5432/habitalink_test
         run: |
           export PYTHONPATH=.
-          pytest -q
+          pytest -q -m "not rls_role"
+      # Leadership security evidence: org isolation under real app DB role.
+      - name: Test RLS as habitalink_app
+        env:
+          DATABASE_URL: postgresql+psycopg://habitalink:habitalink_dev@127.0.0.1:5432/habitalink_test
+          DATABASE_URL_APP: postgresql+psycopg://habitalink_app:habitalink_app_dev@127.0.0.1:5432/habitalink_test
+        run: |
+          export PYTHONPATH=.
+          pytest -q -m rls_role
 
   web:
     runs-on: ubuntu-latest
