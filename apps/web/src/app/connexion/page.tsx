@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [identifier, setIdentifier] = useState("citoyen@demo.habitalink.local");
-  const [password, setPassword] = useState("HabitaLink!2026");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [fieldError, setFieldError] = useState<string | null>(null);
 
@@ -155,18 +155,12 @@ export default function LoginPage() {
           >
             <p className="font-medium text-foreground/80">Accès démonstration</p>
             <p className="mt-1.5">
-              Domaine{" "}
+              Comptes de recette sur le domaine{" "}
               <code className="rounded bg-secondary px-1 py-0.5 text-[11px] text-foreground">
                 *@demo.habitalink.local
-              </code>{" "}
-              · mot de passe{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px] text-foreground">
-                HabitaLink!2026
               </code>
-            </p>
-            <p className="mt-2 text-[11px] text-muted-foreground/90">
-              Ex. citoyen@demo.habitalink.local · instructeur@demo.habitalink.local ·
-              direction@demo.habitalink.local
+              . Les identifiants sont communiqués hors interface (opérateur /
+              documentation d&apos;exploitation).
             </p>
           </div>
         </FadeUp>

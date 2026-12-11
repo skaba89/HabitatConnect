@@ -24,8 +24,14 @@ import {
 import { HabitaLinkLogo } from "@/components/brand/logo";
 import { LoadingState } from "@/components/ux/loading-state";
 import { Button } from "@/components/ui/button";
-import { clearSession, loadSession, spaceHome, spaceLabel } from "@/lib/auth-store";
-import type { TokenResponse } from "@/lib/api";
+import {
+  clearSession,
+  loadSession,
+  saveSession,
+  spaceHome,
+  spaceLabel,
+} from "@/lib/auth-store";
+import { apiFetch, type TokenResponse, type UserMeResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   Sheet,
@@ -103,6 +109,17 @@ function isNavActive(pathname: string, href: string, home: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function sessionFromMe(local: TokenResponse, me: UserMeResponse): TokenResponse {
+  return {
+    ...local,
+    user_id: me.id,
+    organization_id: me.organization_id,
+    full_name: me.full_name,
+    space: me.is_superadmin ? "admin" : me.space,
+    roles: me.roles,
+  };
+}
+
 export function AppShell({
   children,
   title,
@@ -112,16 +129,58 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [session] = useState<TokenResponse | null>(() => loadSession());
+  const [session, setSession] = useState<TokenResponse | null>(null);
+  const [ready, setReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (!session) {
-      router.replace("/connexion");
+    let cancelled = false;
+
+    async function verifySession() {
+      const local = loadSession();
+      if (!local?.access_token) {
+        if (!cancelled) {
+          setSession(null);
+          setReady(true);
+          router.replace("/connexion");
+        }
+        return;
+      }
+
+      try {
+        const me = await apiFetch<UserMeResponse>("/api/v1/auth/me", {
+          token: local.access_token,
+        });
+        const verified = sessionFromMe(local, me);
+        saveSession(verified);
+        if (!cancelled) {
+          setSession(verified);
+          setReady(true);
+        }
+      } catch {
+        clearSession();
+        if (!cancelled) {
+          setSession(null);
+          setReady(true);
+          router.replace("/connexion");
+        }
+      }
     }
-  }, [router, session]);
+
+    void verifySession();
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   const home = session ? spaceHome(session.space) : "/citoyen";
+
+  useEffect(() => {
+    if (!ready || !session) return;
+    if (!pathname.startsWith(home)) {
+      router.replace(home);
+    }
+  }, [ready, session, pathname, home, router]);
 
   const items = useMemo(() => {
     if (!session) return [];
@@ -131,11 +190,11 @@ export function AppShell({
     );
   }, [session]);
 
-  if (!session) {
+  if (!ready || !session) {
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm">
-          <LoadingState label="Chargement de la session…" rows={4} />
+          <LoadingState label="Vérification de la session…" rows={4} />
         </div>
       </div>
     );

@@ -190,15 +190,11 @@ export default function RegisterPage() {
           <div className="mt-8 rounded-xl border border-border/80 bg-white/70 p-4 text-xs leading-relaxed text-muted-foreground dark:bg-card/60">
             <p className="font-medium text-foreground/80">Compte de démo existant</p>
             <p className="mt-1.5">
-              Utilisez un identifiant{" "}
+              Les comptes de recette utilisent le domaine{" "}
               <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
                 *@demo.habitalink.local
-              </code>{" "}
-              et le mot de passe{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
-                HabitaLink!2026
-              </code>{" "}
-              depuis la page connexion.
+              </code>
+              . Identifiants fournis hors interface (opérateur / documentation).
             </p>
           </div>
         </FadeUp>

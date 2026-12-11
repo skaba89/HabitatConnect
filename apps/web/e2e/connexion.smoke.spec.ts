@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("connexion smoke", () => {
-  test("renders login form with demo hints", async ({ page }) => {
+  test("renders empty login form with demo domain hint", async ({ page }) => {
     await page.goto("/connexion");
 
     await expect(
@@ -13,12 +13,10 @@ test.describe("connexion smoke", () => {
       page.getByRole("button", { name: /Se connecter/i }),
     ).toBeVisible();
 
-    // Demo credentials are prefilled for institutional demos — assert presence
-    // without calling the API (web-only smoke).
-    await expect(page.getByLabel(/E-mail ou téléphone/i)).toHaveValue(
-      /@demo\.habitalink\.local/,
-    );
+    await expect(page.getByLabel(/E-mail ou téléphone/i)).toHaveValue("");
+    await expect(page.getByLabel(/^Mot de passe$/i)).toHaveValue("");
     await expect(page.getByText(/Accès démonstration/i)).toBeVisible();
+    await expect(page.getByText(/@demo\.habitalink\.local/)).toBeVisible();
   });
 
   test("client-side validation when fields cleared", async ({ page }) => {

@@ -10,6 +10,17 @@ export type TokenResponse = {
   roles: string[];
 };
 
+export type UserMeResponse = {
+  id: string;
+  organization_id: string;
+  full_name: string;
+  email: string | null;
+  phone: string | null;
+  space: string;
+  roles: string[];
+  is_superadmin: boolean;
+};
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
