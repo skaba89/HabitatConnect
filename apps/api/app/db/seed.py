@@ -12,18 +12,27 @@ from app.core.security import hash_password
 from app.db.session import Base, SessionLocal, engine
 from app.models import (
     BankPartner,
+    CollectionAction,
+    CollectionCase,
     EligibilityRuleSet,
     GuaranteeFund,
+    HousingApplication,
     HousingProgram,
     HousingUnit,
+    InstallmentSchedule,
     LandParcel,
     LandRegistryRecord,
+    LoanAgreement,
+    LoanApplication,
     Organization,
     Role,
     SubsidyProgram,
     User,
     UserRole,
 )
+from app.models.citizen import CitizenProfile
+from app.services.finance.amortization import build_amortization_schedule
+from app.services.finance_math import money
 
 
 DEFAULT_ROLES = [
@@ -112,8 +121,6 @@ def seed(db: Session | None = None) -> None:
             db.flush()
             db.add(UserRole(user_id=user.id, role_id=role_map[role_code].id))
             if space == "citizen":
-                from app.models.citizen import CitizenProfile
-
                 db.add(
                     CitizenProfile(
                         organization_id=org.id,
@@ -329,6 +336,193 @@ def seed(db: Session | None = None) -> None:
                 notes="Titre synthétique — non opposable",
             )
         )
+
+    # --- Recouvrement / arriérés synthétiques (V41–V50) ---
+    if not db.query(CollectionCase).filter(CollectionCase.organization_id == org.id).first():
+        citizen_user = (
+            db.query(User)
+            .filter(
+                User.organization_id == org.id,
+                User.email == "citoyen@demo.habitalink.local",
+            )
+            .first()
+        )
+        finance_user = (
+            db.query(User)
+            .filter(
+                User.organization_id == org.id,
+                User.email == "finance@demo.habitalink.local",
+            )
+            .first()
+        )
+        profile = None
+        if citizen_user:
+            profile = (
+                db.query(CitizenProfile)
+                .filter(
+                    CitizenProfile.organization_id == org.id,
+                    CitizenProfile.user_id == citizen_user.id,
+                )
+                .first()
+            )
+        if profile and finance_user:
+            housing = (
+                db.query(HousingApplication)
+                .filter(
+                    HousingApplication.organization_id == org.id,
+                    HousingApplication.reference == "HL-DEMO-ARREARS-1",
+                )
+                .first()
+            )
+            if not housing:
+                housing = HousingApplication(
+                    organization_id=org.id,
+                    citizen_profile_id=profile.id,
+                    reference="HL-DEMO-ARREARS-1",
+                    status="submitted",
+                    is_submitted=True,
+                    desired_region="Conakry",
+                    requested_amount_gnf=Decimal("120000000.00"),
+                )
+                db.add(housing)
+                db.flush()
+
+            loan = (
+                db.query(LoanApplication)
+                .filter(
+                    LoanApplication.organization_id == org.id,
+                    LoanApplication.reference == "LN-DEMO-ARREARS",
+                )
+                .first()
+            )
+            if not loan:
+                loan = LoanApplication(
+                    organization_id=org.id,
+                    housing_application_id=housing.id,
+                    citizen_profile_id=profile.id,
+                    reference="LN-DEMO-ARREARS",
+                    status="agreement_proposed",
+                    requested_principal_gnf=Decimal("120000000.00"),
+                    requested_term_months=12,
+                    annual_rate_percent=Decimal("6.0000"),
+                    down_payment_gnf=Decimal("0.00"),
+                    purpose="Accession démo — dossier arriérés synthétique",
+                )
+                db.add(loan)
+                db.flush()
+
+            agreement = (
+                db.query(LoanAgreement)
+                .filter(
+                    LoanAgreement.organization_id == org.id,
+                    LoanAgreement.reference == "AG-DEMO-ARREARS",
+                )
+                .first()
+            )
+            if not agreement:
+                # Échéancier démarrant il y a 4 mois → DPD > 0
+                start = date.today().replace(day=1)
+                from dateutil.relativedelta import relativedelta
+
+                start = start - relativedelta(months=4)
+                principal = money(Decimal("120000000.00"))
+                lines = build_amortization_schedule(
+                    principal=principal,
+                    annual_rate_percent=Decimal("6.0000"),
+                    term_months=12,
+                    start_date=start,
+                )
+                monthly = lines[0].payment_gnf
+                agreement = LoanAgreement(
+                    organization_id=org.id,
+                    loan_application_id=loan.id,
+                    reference="AG-DEMO-ARREARS",
+                    status="active",
+                    principal_gnf=principal,
+                    annual_rate_percent=Decimal("6.0000"),
+                    term_months=12,
+                    monthly_payment_gnf=monthly,
+                    signed_at=datetime.now(UTC),
+                )
+                db.add(agreement)
+                db.flush()
+                for line in lines:
+                    status = "planned"
+                    if line.due_date < date.today():
+                        status = "overdue"
+                    db.add(
+                        InstallmentSchedule(
+                            organization_id=org.id,
+                            loan_agreement_id=agreement.id,
+                            installment_number=line.installment_number,
+                            due_date=line.due_date,
+                            principal_component_gnf=line.principal_component_gnf,
+                            interest_component_gnf=line.interest_component_gnf,
+                            payment_gnf=line.payment_gnf,
+                            remaining_balance_gnf=line.remaining_balance_gnf,
+                            paid_principal_gnf=Decimal("0.00"),
+                            paid_interest_gnf=Decimal("0.00"),
+                            status=status,
+                        )
+                    )
+                db.flush()
+
+                from app.services.collections.arrears import (
+                    InstallmentBalanceInput,
+                    compute_arrears,
+                )
+
+                sched = (
+                    db.query(InstallmentSchedule)
+                    .filter(InstallmentSchedule.loan_agreement_id == agreement.id)
+                    .all()
+                )
+                snapshot = compute_arrears(
+                    [
+                        InstallmentBalanceInput(
+                            installment_id=s.id,
+                            installment_number=s.installment_number,
+                            due_date=s.due_date,
+                            principal_component_gnf=s.principal_component_gnf,
+                            interest_component_gnf=s.interest_component_gnf,
+                            paid_principal_gnf=s.paid_principal_gnf,
+                            paid_interest_gnf=s.paid_interest_gnf,
+                        )
+                        for s in sched
+                    ],
+                    as_of=date.today(),
+                )
+                case = CollectionCase(
+                    organization_id=org.id,
+                    loan_agreement_id=agreement.id,
+                    citizen_profile_id=profile.id,
+                    reference="COL-DEMO-001",
+                    status="open",
+                    dpd=snapshot.dpd,
+                    arrears_principal_gnf=snapshot.arrears_principal_gnf,
+                    arrears_interest_gnf=snapshot.arrears_interest_gnf,
+                    arrears_total_gnf=snapshot.arrears_total_gnf,
+                    as_of_date=date.today(),
+                    assigned_to_user_id=finance_user.id,
+                    notes=(
+                        "Dossier synthétique de démonstration recouvrement — "
+                        "pas de données institutionnelles réelles."
+                    ),
+                )
+                db.add(case)
+                db.flush()
+                db.add(
+                    CollectionAction(
+                        organization_id=org.id,
+                        collection_case_id=case.id,
+                        action_type="reminder_logged",
+                        performed_by_user_id=finance_user.id,
+                        details=(
+                            "Rappel téléphonique journalisé (démo) — "
+                            "aucune campagne SMS automatique."
+                        ),
+                    )
+                )
 
     db.commit()
     if owns_session:

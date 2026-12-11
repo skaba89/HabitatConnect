@@ -40,6 +40,10 @@ TENANT_TABLES = [
     "housing_units",
     "unit_attributions",
     "land_registry_records",
+    "payment_recordings",
+    "payment_allocations",
+    "collection_cases",
+    "collection_actions",
 ]
 
 

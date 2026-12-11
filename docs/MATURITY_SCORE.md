@@ -1,21 +1,21 @@
 # Score de maturité (vérifié)
 
 **Date :** 2026-12-11 (Europe/Paris)  
-**Score global estimé : 58 / 100** (+2 vs 56 — budgets perf CI TTFB/FCP ; interop + RLS + E2E/a11y déjà inclus)
+**Baseline G0 consolidée (PR #9 rebase tip financing) : 65 / 100**
 
 | Domaine | Points max | Score | Justification |
 |---------|------------|-------|---------------|
-| Couverture fonctionnelle | 25 | 16 | + programmes, parcelles, logements, attributions HITL, registre foncier |
-| Qualité données / finance | 15 | 9 | Decimal GNF sur prix logements + surfaces ; pas encore de valorisation comptable |
-| Sécurité | 15 | **8** | +2 : policies RLS + **CI `rls_role` sous `habitalink_app` (NOBYPASSRLS)** ; DEV compose reste souvent superuser |
-| Tests | 15 | 12 | pytest + marker `rls_role` dédié ; Playwright web-smoke CI inchangé |
-| UX/UI a11y | 10 | 4 | axe-core WCAG 2.1 A/AA (serious/critical) landing + connexion ; carte SIG SVG démo |
-| Performance | 5 | **2** | **Budgets TTFB≤2s / FCP≤4s** (médiane Performance API) landing+connexion ; job CI `perf` :3473. Pas de Lighthouse/LCP/CLS (volontaire — fiabilité). |
-| Infra DevSecOps | 5 | 2 | Compose/CI + job `e2e` (:3471) + job `perf` (:3473) ; bootstrap rôle app dans job `api` |
-| Interop / IA | 5 | 1 | Contrats + stubs registre (`/integrations`) — zero live, pas d'IA payante |
-| Documentation | 5 | 5 | SECURITY_MODEL DEV vs CI, evidence RLS + perf, roadmap |
+| Couverture fonctionnelle | 25 | 19 | Immobilier/HITL + paiements GNF, DPD/arriérés, dossiers recouvrement + actions ; SIG + admin ops + landing premium sur tip |
+| Qualité données / finance | 15 | 12 | Decimal HALF_UP ; waterfall intérêts→principal testé ; pas encore de grand livre comptable |
+| Sécurité | 15 | **8** | RLS immobilier + collections + **CI `rls_role` sous `habitalink_app`** ; DEV compose encore souvent superuser |
+| Tests | 15 | **12** | pytest collections + tip (+ marker `rls_role`) ; Playwright web-smoke CI |
+| UX/UI a11y | 10 | **5** | axe landing/connexion + UI finance recouvrement ; landing premium DSIG ; axe non étendu à toutes les pages métier |
+| Performance | 5 | **2** | Budgets TTFB≤2s / FCP≤4s (job CI `perf` :3473) landing+connexion |
+| Infra DevSecOps | 5 | **2** | Compose/CI + jobs `e2e` / `perf` ; bootstrap rôle app dans job `api` |
+| Interop / IA | 5 | 1 | Registre `/integrations` + stubs paiement MM/virement — zero live |
+| Documentation | 5 | 5 | SECURITY_MODEL DEV vs CI, evidence RLS + perf, roadmap collections |
 
-**Limites :** runtime DEV encore souvent connecté en superuser (RLS non forcée hors step `rls_role`), login E2E API-dependent hors CI, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL. Perf = budgets smoke pages publiques (landing + connexion) uniquement — pas de parcours authentifié / BI / carte SIG. Interop = stubs seulement.
+**Limites :** runtime DEV encore souvent superuser (RLS hors step `rls_role`), login E2E API-dependent hors CI, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL. Score **main** seul (V01–V20) ≈ 28–35 — ne pas confondre avec ce tip.
 
 ## Gate production
 
