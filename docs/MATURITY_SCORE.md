@@ -1,21 +1,21 @@
 # Score de maturité (vérifié)
 
 **Date :** 2026-12-11 (Europe/Paris)  
-**Score global estimé : 53 / 100** (+5 vs 48 — introduction E2E/a11y CI, plafond tranche +3–6)
+**Score global estimé : 55 / 100** (+2 vs 53 — preuve RLS sous rôle app non-superuser en CI)
 
 | Domaine | Points max | Score | Justification |
 |---------|------------|-------|---------------|
 | Couverture fonctionnelle | 25 | 16 | + programmes, parcelles, logements, attributions HITL, registre foncier |
 | Qualité données / finance | 15 | 9 | Decimal GNF sur prix logements + surfaces ; pas encore de valorisation comptable |
-| Sécurité | 15 | 6 | + RLS policies sur tables immobilier ; double contrôle attribution ; CI encore souvent superuser DEV |
-| Tests | 15 | **12** | pytest immobilier + suites antérieures ; **+ Playwright web-smoke (landing/connexion) en CI** |
-| UX/UI a11y | 10 | **4** | **+ axe-core WCAG 2.1 A/AA (serious/critical) sur landing + connexion** ; pas de UI carte SIG |
+| Sécurité | 15 | **8** | +2 : policies RLS + **CI `rls_role` sous `habitalink_app` (NOBYPASSRLS)** ; DEV compose reste souvent superuser |
+| Tests | 15 | 12 | pytest + marker `rls_role` dédié ; Playwright web-smoke CI inchangé |
+| UX/UI a11y | 10 | 4 | axe-core WCAG 2.1 A/AA (serious/critical) landing + connexion ; pas de UI carte SIG |
 | Performance | 5 | 0 | Non mesurée (Lighthouse omis volontairement — fiabilité CI) |
-| Infra DevSecOps | 5 | **2** | Compose/CI + **job `e2e`** (build → `next start` :3471) ; Docker/forge encore partiels |
+| Infra DevSecOps | 5 | 2 | Compose/CI + job `e2e` ; bootstrap rôle app dans job `api` |
 | Interop / IA | 5 | 0 | Non démarré |
-| Documentation | 5 | 5 | Roadmap, data model, FR, evidence + rails E2E documentés |
+| Documentation | 5 | 5 | SECURITY_MODEL DEV vs CI, evidence RLS, roadmap |
 
-**Limites :** pas d’UI SIG, login E2E API-dependent hors CI (pas de stack Postgres+API dans le job `e2e`), pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
+**Limites :** runtime DEV encore souvent connecté en superuser (RLS non forcée hors step `rls_role`), pas d’UI SIG, login E2E API-dependent hors CI, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
 
 ## Gate production
 
