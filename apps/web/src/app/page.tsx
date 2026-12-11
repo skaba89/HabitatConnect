@@ -86,12 +86,12 @@ export default function MarketingPage() {
             </div>
           </div>
 
-          <div className="animate-fade-up-late mt-14 flex max-w-3xl flex-col gap-2 border-t border-white/10 pt-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/45 md:mt-16 md:flex-row md:items-center md:gap-8">
-            <span>L&apos;expertise numérique, au service du logement</span>
-            <span className="hidden h-3 w-px bg-white/15 md:block" />
-            <span>GNF · FR / EN</span>
-            <span className="hidden h-3 w-px bg-white/15 md:block" />
-            <span>Conçu par DSIG Consulting</span>
+          <div className="animate-fade-up-late mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white/45 md:mt-16">
+            <span className="whitespace-nowrap">Expertise numérique · logement</span>
+            <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden />
+            <span className="whitespace-nowrap">GNF · FR / EN</span>
+            <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden />
+            <span className="whitespace-nowrap">Conçu par DSIG Consulting</span>
           </div>
         </div>
       </section>
