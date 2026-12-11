@@ -1,0 +1,6 @@
+rec-habitalink.dsig-consulting.com {
+  encode zstd gzip
+  reverse_proxy /api/* habitalink-api:8765
+  reverse_proxy /health habitalink-api:8765
+  reverse_proxy /* habitalink-web:3456
+}
