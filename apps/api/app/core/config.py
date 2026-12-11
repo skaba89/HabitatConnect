@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     default_timezone: str = "Africa/Conakry"
     cookie_secure: bool = False
     cookie_samesite: str = "lax"
+    storage_root: str = "./data/uploads"
+    max_upload_bytes: int = 5_000_000
 
     @property
     def cors_origin_list(self) -> list[str]:
