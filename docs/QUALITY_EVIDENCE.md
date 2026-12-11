@@ -2,12 +2,12 @@
 
 | Preuve | Résultat | Horodatage |
 |--------|----------|------------|
-| `pytest` apps/api | 6 passed | 2026-12-11 (Europe/Paris) |
-| Alembic upgrade | `1fb47ec0eb22` | 2026-12-11 |
-| Seed démo | OK | 2026-12-11 |
-| Login same-origin proxy | 200 via `:3456/api/v1/auth/login` | 2026-12-11 |
-| UI marketing | `/opt/cursor/artifacts/01-home-hero.png` | 2026-12-11 |
-| UI citoyen (sans interception) | `06-citoyen-dashboard-nointercept.png` | 2026-12-11 |
-| UI simulation GNF | `08-simulation-result.png` | 2026-12-11 |
-| `npm run build` | success (15 routes) | 2026-12-11 |
-| `npm run lint` | clean after correctifs | 2026-12-11 |
+| `pytest` apps/api (pré-V31) | 15 passed | 2026-12-11 (Europe/Paris) |
+| `pytest` apps/api (+ immobilier) | **19 passed** | 2026-12-11 (Europe/Paris) |
+| `ruff check app tests` | clean | 2026-12-11 |
+| Alembic V31–V40 | `a7f3e91c2b44` | 2026-12-11 |
+| Seed démo immobilier | programmes/parcelles/unités/registre synthétiques | 2026-12-11 |
+| Sec-Fetch-Site middleware | inchangé (guard state-changing cross-site) | 2026-12-11 |
+| Score maturité | 48/100 (docs/MATURITY_SCORE.md) | 2026-12-11 |
+
+**Non couvert dans cette tranche :** UI carte SIG, E2E Playwright, déploiement PROD, partenariat AGUIFIL.
