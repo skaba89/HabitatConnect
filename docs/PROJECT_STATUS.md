@@ -5,5 +5,5 @@
 - Score précédent : 0
 - Score actuel : 18/100
 - Tests API : 6 passed (local)
-- Bloquant externe : dépôt GitHub cible inaccessible ; Docker absent VM
+- GitHub canonique : `skaba89/HabitatConnect` (connecté). Docker absent VM
 - Prochaine campagne recommandée : V11–V20 (citoyens/dossiers) + durcissement RLS

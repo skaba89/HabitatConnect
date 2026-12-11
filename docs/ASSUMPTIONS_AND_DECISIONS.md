@@ -4,7 +4,7 @@
 Accepté pour vitesse et cohérence transactionnelle.
 
 ## ADR-002 Dépôt de travail
-GitHub `skaba89/habitalink360` introuvable (search 0). Travail sur Origin `sekouna-kaba/habitat-connecter`.
+Dépôt GitHub canonique confirmé : [`skaba89/HabitatConnect`](https://github.com/skaba89/HabitatConnect). Miroir/travail agent également sur Origin `sekouna-kaba/habitat-connecter`.
 
 ## ADR-003 Org de démo `AGUIFIL-DEMO`
 Code synthétique — ne pas confondre avec l'agence réelle.

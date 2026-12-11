@@ -17,4 +17,4 @@
 
 \* Documentation volumineuse mais exploitation/formation incomplets → **3/5**.
 
-**Limites :** pas d'accès au dépôt GitHub `skaba89/habitalink360` (introuvable), pas Docker sur l'agent, pas de credentials partenaires, pas de validation AGUIFIL.
+**Limites :** Docker absent sur l'agent, pas de credentials partenaires, pas de validation AGUIFIL. GitHub canonique : `skaba89/HabitatConnect`.

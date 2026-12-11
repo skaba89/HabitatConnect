@@ -45,5 +45,5 @@ Voir `docs/` — vision, contexte AGUIFIL, benchmark, architecture, score de mat
 
 ## Dépôts
 
-- Travail courant : Origin `sekouna-kaba/habitat-connecter`
-- Cible GitHub déclarée `skaba89/habitalink360` : non accessible / introuvable au 2026-12-11
+- GitHub canonique : https://github.com/skaba89/HabitatConnect
+- Origin (agent) : `sekouna-kaba/habitat-connecter`
