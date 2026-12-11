@@ -39,6 +39,19 @@ Comptes démo (mot de passe `HabitaLink!2026`) :
 - `direction@demo.habitalink.local`
 - `admin@demo.habitalink.local`
 
+## Qualité (E2E)
+
+```bash
+cd apps/web
+npm ci && npm run test:e2e:install
+npm run build
+npm run test:e2e          # web-smoke + axe (port 3471) — job CI `e2e`
+# API seedée sur :8765 :
+PLAYWRIGHT_API_READY=1 npm run test:e2e:api
+```
+
+Preuves : `docs/QUALITY_EVIDENCE.md`.
+
 ## Documentation
 
 Voir `docs/` — vision, contexte AGUIFIL, benchmark, architecture, score de maturité, risques.

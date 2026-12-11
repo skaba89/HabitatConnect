@@ -1,21 +1,21 @@
 # Score de maturité (vérifié)
 
 **Date :** 2026-12-11 (Europe/Paris)  
-**Score global estimé : 48 / 100**
+**Score global estimé : 53 / 100** (+5 vs 48 — introduction E2E/a11y CI, plafond tranche +3–6)
 
 | Domaine | Points max | Score | Justification |
 |---------|------------|-------|---------------|
 | Couverture fonctionnelle | 25 | 16 | + programmes, parcelles, logements, attributions HITL, registre foncier |
 | Qualité données / finance | 15 | 9 | Decimal GNF sur prix logements + surfaces ; pas encore de valorisation comptable |
 | Sécurité | 15 | 6 | + RLS policies sur tables immobilier ; double contrôle attribution ; CI encore souvent superuser DEV |
-| Tests | 15 | 9 | pytest immobilier (CRUD isolation, HITL, Decimal) + suites antérieures ; E2E Playwright absent |
-| UX/UI a11y | 10 | 2 | Pas de UI carte SIG / promoteur livrée dans cette tranche API |
-| Performance | 5 | 0 | Non mesurée |
-| Infra DevSecOps | 5 | 1 | Compose/CI écrits ; Docker/CI forge encore partiels |
+| Tests | 15 | **12** | pytest immobilier + suites antérieures ; **+ Playwright web-smoke (landing/connexion) en CI** |
+| UX/UI a11y | 10 | **4** | **+ axe-core WCAG 2.1 A/AA (serious/critical) sur landing + connexion** ; pas de UI carte SIG |
+| Performance | 5 | 0 | Non mesurée (Lighthouse omis volontairement — fiabilité CI) |
+| Infra DevSecOps | 5 | **2** | Compose/CI + **job `e2e`** (build → `next start` :3471) ; Docker/forge encore partiels |
 | Interop / IA | 5 | 0 | Non démarré |
-| Documentation | 5 | 5 | Roadmap, data model, FR, evidence mis à jour pour V31–V40 |
+| Documentation | 5 | 5 | Roadmap, data model, FR, evidence + rails E2E documentés |
 
-**Limites :** pas d’UI SIG, pas d’E2E, pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
+**Limites :** pas d’UI SIG, login E2E API-dependent hors CI (pas de stack Postgres+API dans le job `e2e`), pas de credentials partenaires, données synthétiques uniquement, **PROD interdite (<90)**. Aucune revendication de partenariat AGUIFIL.
 
 ## Gate production
 
